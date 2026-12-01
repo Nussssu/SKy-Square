@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photo placeholder">
+  <defs>
+    <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="40" height="40" fill="#e9e5de"/>
+      <rect width="2" height="40" fill="#e1dcd3"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#p)"/>
+  <rect x="500" y="320" width="200" height="150" rx="10" fill="none" stroke="#a79f94" stroke-width="6"/>
+  <circle cx="560" cy="372" r="18" fill="#a79f94"/>
+  <path d="M510 462 l55-60 35 38 28-26 62 48z" fill="#a79f94"/>
+  <text x="600" y="540" fill="#8d8378" font-family="Arial, Helvetica, sans-serif" font-size="30" text-anchor="middle">Photo coming soon</text>
+</svg>

@@ -1,0 +1,123 @@
+.intro__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  row-gap: 72px;
+}
+
+.intro__head {
+  grid-column: 1 / span 7;
+}
+
+.intro__title {
+  margin-top: 26px;
+}
+
+.intro__copy {
+  grid-column: 8 / span 5;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.intro__sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.intro__media {
+  grid-column: 1 / -1;
+  position: relative;
+  padding-bottom: 96px;
+}
+
+.intro__img {
+  position: relative;
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.intro__img--big {
+  width: 74%;
+  aspect-ratio: 16 / 9.5;
+}
+
+.intro__img--small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 31%;
+  aspect-ratio: 4 / 5;
+  outline: 12px solid var(--paper);
+  z-index: 1;
+}
+
+.intro__parallax {
+  position: absolute;
+  inset: -12% 0;
+  will-change: transform;
+}
+
+.intro__parallax img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.intro__caption {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.intro__caption span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  margin-right: 6px;
+  color: var(--green);
+}
+
+/* Desktop: words and both photos fit one screen, so the photo arriving from the
+   hero and the words that follow it are seen together */
+@media (min-width: 901px) {
+  .intro {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(var(--nav-h) + 38px + 3svh);
+    padding-bottom: 5svh;
+  }
+  .intro__grid {
+    row-gap: 4svh;
+  }
+  .intro__copy {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .intro__head,
+  .intro__copy {
+    grid-column: 1 / -1;
+  }
+  .intro__grid {
+    row-gap: 40px;
+  }
+  .intro__media {
+    padding-bottom: 72px;
+  }
+  .intro__img--big {
+    width: 88%;
+  }
+  .intro__img--small {
+    width: 42%;
+    outline-width: 8px;
+  }
+  .intro__caption {
+    max-width: 50%;
+  }
+}

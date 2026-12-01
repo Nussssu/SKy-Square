@@ -1,0 +1,168 @@
+/* ─────────────────────────────────────────────────────────────
+   Hero — one photograph, pinned while the page slides up over it
+   Source photo is 1672 × 941; both plates are locked to that ratio so
+   the pillar clip lines up perfectly with the back plate.
+   ───────────────────────────────────────────────────────────── */
+
+.hero {
+  --focus: 50%; /* which horizontal point of the photo stays centred */
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--green-950);
+  color: var(--ink);
+}
+
+/* the photo stays exactly as it is while the next section covers it */
+.hero__frame {
+  position: absolute;
+  inset: 0;
+}
+
+/* ───────── Scene ───────── */
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  background: var(--green-950);
+  /* opens once on load from the corridor's vanishing point */
+  clip-path: inset(44% 47% 44% 47%);
+}
+
+.hero.is-ready .hero__scene {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.5s var(--ease-in-out);
+}
+
+.hero__zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 52% 50%;
+  transform: scale(1.32);
+}
+
+.hero.is-ready .hero__zoom {
+  transform: none;
+  transition: transform 2.1s var(--ease);
+}
+
+/* Shared plate geometry: covers the stage like object-fit: cover, but stays aspect-locked */
+.hero__plate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.69cqh);
+  aspect-ratio: 1672 / 941;
+  transform: translate(calc(-1 * var(--focus)), -50%);
+}
+
+.hero__plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Near column cut from the same photo (measured on the 1672 × 941 source) */
+.hero__plate--pillar {
+  z-index: 3;
+  pointer-events: none;
+  clip-path: inset(39.5% 31.8% 11.6% 62.85%);
+}
+
+/* ───────── The name ───────── */
+.hero__word-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6svh;
+  pointer-events: none;
+}
+
+.hero__word {
+  display: flex;
+  gap: 0.22em;
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(96px, 19.5vw, 340px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  text-shadow: 0 4px 40px rgba(7, 28, 17, 0.25);
+  white-space: nowrap;
+}
+
+.hero__word-part {
+  display: inline-flex;
+}
+
+.hero__word-part:last-child {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero__char-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0.02em 0.22em;
+  margin: -0.06em -0.02em -0.22em;
+}
+
+.hero__char {
+  display: inline-block;
+  transform: translateY(115%);
+}
+
+.hero.is-ready .hero__char {
+  transform: none;
+  transition: transform 1.3s var(--ease);
+  transition-delay: calc(1s + var(--i) * 55ms);
+}
+
+/* ───────── Veil: keeps the nav legible on top ───────── */
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 28, 17, 0.62) 0%, rgba(7, 28, 17, 0.18) 13%, rgba(7, 28, 17, 0) 24%);
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 700px) {
+  /* keep the pillar in frame and stack the name around it */
+  .hero {
+    --focus: 55.5%;
+  }
+  .hero__word {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    font-size: 26vw;
+    line-height: 0.88;
+  }
+  .hero__word-part:last-child {
+    margin-left: 0.12em;
+  }
+  .hero__word-wrap {
+    padding-top: 4svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scene,
+  .hero.is-ready .hero__scene {
+    clip-path: none;
+  }
+  .hero__zoom,
+  .hero.is-ready .hero__zoom {
+    transform: none;
+  }
+}

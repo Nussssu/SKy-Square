@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Banner placeholder">
+  <defs>
+    <pattern id="p" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="48" height="48" fill="#2b2622"/>
+      <rect width="2" height="48" fill="#332d28"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="600" fill="url(#p)"/>
+  <text x="960" y="300" fill="#8d8378" font-family="Arial, Helvetica, sans-serif" font-size="40" text-anchor="middle">Banner image placeholder</text>
+  <text x="960" y="352" fill="#6e655c" font-family="Arial, Helvetica, sans-serif" font-size="24" text-anchor="middle">1920 x 600 - replace from the admin panel</text>
+</svg>

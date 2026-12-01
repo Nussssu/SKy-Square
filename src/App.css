@@ -1,0 +1,12 @@
+/* The hero is sticky inside .stack, so it stays pinned while the panel that
+   follows it slides up and covers it like a sheet. */
+.stack {
+  position: relative;
+}
+
+.stack__panel {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  box-shadow: 0 -40px 80px -40px rgba(7, 28, 17, 0.35);
+}
