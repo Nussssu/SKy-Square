@@ -1,18 +1,16 @@
 /* ─────────────────────────────────────────────────────────────
-   Expand — the photo above grows to fill the screen, then the words arrive
+   Expand — a full-width photo band with centred words, as in the reference
    ───────────────────────────────────────────────────────────── */
 
+/* no space on top: the band follows straight on from the last hall's full-screen photo */
 .expand {
-  position: relative;
-  height: 260svh;
+  padding: 0 0 clamp(64px, 10svh, 120px);
   background: var(--paper);
 }
 
-.expand__stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 560px;
+.expand__band {
+  position: relative;
+  height: clamp(420px, 62svh, 640px);
   overflow: hidden;
 }
 
@@ -24,106 +22,77 @@
   object-fit: cover;
 }
 
-/* deep-green shade that comes in with the words */
+/* even, warm dimming so the words read anywhere on the photo */
 .expand__veil {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(7, 28, 17, 0.78) 0%, rgba(7, 28, 17, 0.55) 42%, rgba(7, 28, 17, 0.15) 75%, rgba(7, 28, 17, 0.05) 100%),
-    linear-gradient(0deg, rgba(7, 28, 17, 0.35) 0%, rgba(7, 28, 17, 0) 45%);
-  opacity: 0;
-  transition: opacity 1.2s var(--ease);
-}
-
-.expand.is-told .expand__veil {
-  opacity: 1;
+  background: rgba(7, 28, 17, 0.42);
 }
 
 .expand__copy {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  align-items: flex-start;
-  padding-top: calc(var(--nav-h) + 20px);
+  text-align: center;
   color: #ffffff;
 }
 
-/* each line arrives in turn once the photo has settled */
-.expand__copy > * {
-  opacity: 0;
-  transform: translateY(26px);
-  transition:
-    opacity 0.5s var(--ease),
-    transform 0.6s var(--ease);
-}
-
-.expand.is-told .expand__copy > * {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 1s var(--ease),
-    transform 1.2s var(--ease);
-}
-
-.expand.is-told .expand__copy > :nth-child(1) { transition-delay: 0.25s; }
-.expand.is-told .expand__copy > :nth-child(2) { transition-delay: 0.4s; }
-.expand.is-told .expand__copy > :nth-child(3) { transition-delay: 0.6s; }
-.expand.is-told .expand__copy > :nth-child(4) { transition-delay: 0.8s; }
-
 .expand__title {
-  margin-top: 24px;
+  margin: 0;
   font-family: var(--serif);
-  font-size: clamp(44px, 5.6vw, 92px);
-  font-weight: 400;
-  line-height: 0.98;
-}
-
-.expand__title em {
-  font-style: italic;
+  font-size: clamp(36px, 4.6vw, 64px); /* the one title size, as .title */
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
 }
 
 .expand__text {
-  margin: 26px 0 34px;
-  max-width: 46ch;
-  font-size: 16.5px;
-  color: rgba(255, 255, 255, 0.86);
+  margin: clamp(22px, 4svh, 44px) 0 0;
+  max-width: 40ch;
+  font-family: var(--serif);
+  font-size: clamp(20px, 1.7vw, 28px);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-/* ───────── The growing photo ───────── */
-.expand__flyer {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 30;
-  overflow: hidden;
-  visibility: hidden;
-  pointer-events: none;
-  will-change: transform, width, height;
+.expand__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(32px, 6svh, 64px);
+  height: 64px;
+  padding: 0 28px;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.4s var(--ease);
 }
 
-.expand__fly-inner {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -12%;
-  bottom: -12%;
+.expand__btn svg {
+  transition: transform 0.4s var(--ease);
 }
 
-.expand__fly-inner img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.expand__btn:hover {
+  background: var(--green-800);
+}
+
+.expand__btn:hover svg {
+  transform: translateX(4px);
 }
 
 @media (max-width: 700px) {
-  .expand__veil {
-    background: linear-gradient(0deg, rgba(7, 28, 17, 0.8) 0%, rgba(7, 28, 17, 0.55) 55%, rgba(7, 28, 17, 0.3) 100%);
+  .expand__band {
+    height: 70svh;
   }
-  .expand__text {
-    font-size: 15px;
+  .expand__btn {
+    height: 54px;
+    font-size: 13px;
   }
 }

@@ -8,14 +8,7 @@ export default function Amenities() {
     <section className="section amenities" id="amenities">
       <div className="container">
         <header className="amenities__head">
-          <div>
-            <Reveal as="p" className="eyebrow">Beyond the hall</Reveal>
-            <Lines className="title amenities__title" lines={['Everything else,', <><em>already</em> handled.</>]} />
-          </div>
-          <Reveal as="p" className="lede" delay={150}>
-            Catering, dining, parking and round-the-clock security — all under one roof, so planning your event stays
-            simple.
-          </Reveal>
+          <Lines className="title amenities__title" lines={['Everything else,', <><em>already</em> handled.</>]} />
         </header>
 
         <div className="amenities__grid">

@@ -1,5 +1,6 @@
+/* a short bottom space, so the footer joins straight on beneath the form */
 .visit {
-  padding-bottom: clamp(88px, 10vw, 140px);
+  padding-bottom: clamp(40px, 4vw, 64px);
 }
 
 .visit__grid {
@@ -10,7 +11,7 @@
 }
 
 .visit__title {
-  margin-top: 26px;
+  margin-top: 0;
 }
 
 .visit__list {
@@ -49,11 +50,155 @@
   color: var(--green);
 }
 
+/* the left column and the form box share one height; the map takes whatever
+   is left under the words, so its bottom lines up with the form's bottom */
+.visit__info {
+  display: flex;
+  flex-direction: column;
+}
+
 .visit__map {
   position: relative;
-  min-height: 460px;
+  flex: 1 1 auto;
+  min-height: 220px;
+  margin-top: 36px;
   overflow: hidden;
   background: var(--ivory);
+}
+
+.visit__form {
+  display: flex;
+}
+
+.visit__form .enquiry {
+  flex: 1;
+}
+
+/* ───────── The enquiry form ───────── */
+.enquiry {
+  padding: clamp(28px, 3.4vw, 48px);
+  border: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.enquiry__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 2.6vw, 42px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--green-950);
+}
+
+.enquiry__sub {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.enquiry__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 24px;
+  margin-top: 32px;
+}
+
+.enquiry__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.enquiry__field--wide {
+  grid-column: 1 / -1;
+}
+
+.enquiry__field span {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.enquiry__field input,
+.enquiry__field select,
+.enquiry__field textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(7, 28, 17, 0.25);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s var(--ease);
+}
+
+.enquiry__field textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.enquiry__field input:focus,
+.enquiry__field select:focus,
+.enquiry__field textarea:focus {
+  border-bottom-color: var(--green);
+}
+
+.enquiry__send {
+  margin-top: 32px;
+}
+
+/* the thank-you that replaces the form once it is sent */
+.enquiry--thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: thanks-in 0.8s var(--ease) both;
+}
+
+@keyframes thanks-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.enquiry__tick {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #ffffff;
+}
+
+.enquiry__sub--thanks {
+  max-width: 42ch;
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.enquiry__sub--thanks a {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.enquiry__again {
+  margin-top: 28px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .visit__map iframe {
@@ -62,74 +207,6 @@
   width: 100%;
   height: 100%;
   border: 0;
-  filter: grayscale(1) contrast(1.02);
-  transition: filter 0.8s var(--ease);
-}
-
-/* ───────── CTA band ───────── */
-.cta {
-  position: relative;
-  overflow: hidden;
-  color: var(--ivory);
-  background: var(--green-950);
-}
-
-.cta__bg {
-  position: absolute;
-  inset: 0;
-}
-
-.cta__bg img {
-  position: absolute;
-  inset: -14% 0;
-  width: 100%;
-  height: 128%;
-  object-fit: cover;
-  opacity: 0.38;
-}
-
-.cta__bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(7, 28, 17, 0.92) 0%, rgba(7, 28, 17, 0.6) 55%, rgba(7, 28, 17, 0.35) 100%);
-}
-
-.cta__inner {
-  position: relative;
-  padding-top: clamp(100px, 13vw, 180px);
-  padding-bottom: clamp(100px, 13vw, 180px);
-}
-
-.cta__title {
-  margin-top: 28px;
-  font-family: var(--serif);
-  font-size: clamp(52px, 8vw, 124px);
-  font-weight: 400;
-  line-height: 0.95;
-}
-
-.cta__title em {
-  color: var(--brass-light);
-}
-
-.cta__text {
-  margin-top: 32px;
-  max-width: 46ch;
-  font-size: 16.5px;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.cta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 24px 36px;
-  margin-top: 44px;
-}
-
-.cta__call {
-  color: var(--ivory);
 }
 
 @media (max-width: 900px) {
@@ -137,6 +214,10 @@
     grid-template-columns: 1fr;
   }
   .visit__map {
-    min-height: 360px;
+    flex: none;
+    height: 240px;
+  }
+  .enquiry__grid {
+    grid-template-columns: 1fr;
   }
 }

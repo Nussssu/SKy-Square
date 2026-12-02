@@ -1,349 +1,235 @@
 /* ─────────────────────────────────────────────────────────────
-   Occasions — widget cards with photos cut into circles on their top edge
+   Occasions — heading + a pinned white band the cards cross as you scroll
    ───────────────────────────────────────────────────────────── */
 
 .occasions {
   position: relative;
-  overflow: hidden;
+  overflow: clip; /* clips like hidden, but lets the band's stage stay pinned */
   background: #ffffff;
+  padding-bottom: 0;
 }
 
-.occasions .container {
-  position: relative;
-}
-
-.occasions__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: clamp(110px, 11vw, 150px);
-}
-
-.occasions__title {
-  margin-top: 26px;
-}
-
-.occasions__nav {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.occasions__count {
-  margin-right: 10px;
-  font-size: 13px;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-}
-
-.occasions__count strong {
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--green);
-}
-
-.occasions__btn {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  color: var(--green);
-  transition: all 0.45s var(--ease);
-}
-
-.occasions__btn:hover {
-  background: var(--green);
-  border-color: var(--green);
-  color: #ffffff;
-}
-
-/* ───────── The row ───────── */
-.occasions__row {
-  display: flex;
-  align-items: flex-end;
-  gap: 18px;
-  list-style: none;
+/* ───────── The heading: one long line with photos, moved by the scroll ───────── */
+.occasions__marquee {
   margin: 0;
-  padding: 0;
-}
-
-.occ {
-  flex: 1 1 0;
-  min-width: 0;
-  transition: flex-grow 0.9s var(--ease), opacity 1.1s var(--ease), transform 1.1s var(--ease) var(--d, 0ms);
-}
-
-.occ.is-on {
-  flex-grow: 1.55;
-}
-
-.occ__card {
-  position: relative;
-  height: 400px;
-  padding: 118px 26px 26px;
-  border-radius: 26px;
-  background: rgba(0, 107, 49, 0.06);
-  color: var(--ink);
-  cursor: pointer;
-  outline: none;
-  transition:
-    height 0.9s var(--ease),
-    background-color 0.7s var(--ease),
-    box-shadow 0.9s var(--ease),
-    color 0.6s var(--ease),
-    padding 0.9s var(--ease);
-}
-
-.occ__card:focus-visible {
-  box-shadow: 0 0 0 2px var(--green);
-}
-
-.occ.is-on .occ__card {
-  height: 540px;
-  padding-top: 150px;
-  background: var(--green);
-  color: #ffffff;
-  box-shadow: 0 40px 80px -36px rgba(0, 107, 49, 0.65);
-}
-
-/* faint diamond pattern on the green card (like the reference's textured card) */
-.occ__pattern {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  background:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
-    linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%);
-  background-size: 36px 36px;
-  background-position: 0 0, 18px 18px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
-  mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
-  transition: opacity 0.8s var(--ease);
-  pointer-events: none;
-}
-
-.occ.is-on .occ__pattern {
-  opacity: 1;
-}
-
-/* ───────── The photo, cut into a circle on the card's top edge ───────── */
-.occ__plate {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 168px;
-  aspect-ratio: 1;
-  border-radius: 50%;
   overflow: hidden;
-  border: 6px solid #ffffff;
-  box-shadow: 0 24px 40px -18px rgba(7, 28, 17, 0.55);
-  transform: translate(-50%, -52%) rotate(-8deg);
-  transition:
-    width 0.9s var(--ease),
-    transform 1.1s var(--ease),
-    box-shadow 0.9s var(--ease);
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.6vw, 64px); /* the one title size, as .title */
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--green-950);
 }
 
-.occ__plate img {
+.occasions__track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.35em 0;
+  will-change: transform;
+  /* always moving: the line is two identical runs, so sliding by one run loops */
+  animation: occasions-glide 48s linear infinite;
+}
+
+/* glides towards the left */
+@keyframes occasions-glide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .occasions__track {
+    animation: none;
+  }
+}
+
+.occasions__piece {
+  display: inline-flex;
+  align-items: center;
+}
+
+.occasions__piece .is-accent {
+  font-style: italic;
+  color: var(--green);
+}
+
+/* a photo between the phrases, about one and a half lines tall, sharp corners */
+.occasions__pic {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 2.1em;
+  height: 1.4em;
+  margin: 0 0.45em;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.occasions__pic img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.25) rotate(8deg);
-  transition: transform 1.1s var(--ease);
 }
 
-.occ.is-on .occ__plate {
-  width: 236px;
-  transform: translate(-50%, -48%) rotate(0deg);
-  box-shadow: 0 34px 60px -22px rgba(7, 28, 17, 0.7);
+/* ───────── The band ───────── */
+.band {
+  position: relative;
+  background: #ffffff;
 }
 
-.occ.is-on .occ__plate img {
-  transform: scale(1.05) rotate(0deg);
-}
-
-/* ───────── Card text ───────── */
-.occ__no {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: var(--green);
-  transition: color 0.6s var(--ease);
-}
-
-.occ.is-on .occ__no {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.occ__title {
-  margin-top: 10px;
-  font-size: clamp(24px, 2vw, 30px);
-  line-height: 1.05;
-}
-
-.occ.is-on .occ__title {
-  font-size: clamp(28px, 2.5vw, 38px);
-}
-
-.occ__note {
-  margin-top: 10px;
-  font-size: 13.5px;
-  color: var(--muted);
-  transition: color 0.6s var(--ease);
-}
-
-.occ.is-on .occ__note {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-/* details and button: only on the selected card */
-.occ__details,
-.occ__cta {
-  opacity: 0;
-  transform: translateY(14px);
-  visibility: hidden;
-  transition:
-    opacity 0.3s var(--ease),
-    transform 0.4s var(--ease),
-    visibility 0s linear 0.4s;
-}
-
-.occ.is-on .occ__details,
-.occ.is-on .occ__cta {
-  opacity: 1;
-  transform: none;
-  visibility: visible;
-  transition:
-    opacity 0.7s var(--ease) 0.35s,
-    transform 0.8s var(--ease) 0.35s,
-    visibility 0s;
-}
-
-.occ.is-on .occ__cta {
-  transition-delay: 0.5s;
-}
-
-.occ__details {
-  margin: 18px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.occ__details div {
+/* pinned while the row moves across; plain white, nothing else on it */
+.band__inner {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.occ__details dt {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.occ__details dd {
-  margin: 0;
-  font-weight: 600;
+  flex-direction: column;
+  justify-content: flex-start;
   overflow: hidden;
-  text-overflow: ellipsis;
+  background: #ffffff;
+  padding-top: calc(var(--nav-h) + 38px + 8px);
 }
 
-.occ__cta {
-  position: absolute;
-  left: 26px;
-  right: 26px;
-  bottom: 26px;
+.band__bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 48px;
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--green);
+  justify-content: space-between;
+}
+
+.band__label {
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: var(--green);
 }
 
-.occ__cta svg {
-  transition: transform 0.4s var(--ease);
+/* the row of cards — wider than the screen, carried sideways by the page scroll */
+.band__row {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  list-style: none;
+  margin: 0;
+  padding: 24px 20px 20px;
+  will-change: transform;
 }
 
-.occ__cta:hover svg {
-  transform: translateX(4px);
+/* a tall card with sharp corners, sized like the reference: at rest the photo
+   fills it, with the title and the arrow in white; pointed at, it turns white,
+   the photo settles into a frame under a dark title, and the words appear below */
+.card {
+  position: relative;
+  flex: 0 0 clamp(270px, 25vw, 500px);
+  height: clamp(400px, min(64svh, calc(100svh - var(--nav-h) - 38px - 130px)), 620px);
+  transition: opacity 1.1s var(--ease) var(--d, 0ms);
 }
 
-/* hidden on desktop */
-.occasions__dots {
-  display: none;
+.card__link {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ffffff;
+  color: #ffffff;
+  transition: color 0.5s var(--ease);
+}
+
+.card__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.7s var(--ease);
+}
+
+/* the photo never moves or changes size */
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a soft shade at the top so the white title reads on any photo */
+.card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 28, 17, 0.42) 0%, rgba(7, 28, 17, 0) 28%);
+  transition: opacity 0.5s var(--ease);
+}
+
+.card__head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 18px 0 18px;
+}
+
+.card__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(28px, 2.15vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* the arrow, where the reference has the weekday: this occasion has its own page */
+.card__go {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  margin-top: 4px;
+}
+
+.card__text {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 22px;
+  z-index: 2;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  opacity: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: opacity 0.4s var(--ease);
+}
+
+/* pointed at: the white version; the photo stays put, only its top and bottom are cut away */
+.card__link:hover,
+.card__link:focus-visible {
+  color: var(--ink);
+}
+
+.card__link:hover .card__media,
+.card__link:focus-visible .card__media {
+  clip-path: inset(80px 0 116px 0);
+}
+
+.card__link:hover .card__media::after,
+.card__link:focus-visible .card__media::after {
+  opacity: 0;
+}
+
+.card__link:hover .card__text,
+.card__link:focus-visible .card__text {
+  opacity: 1;
+  transition-delay: 0.15s;
 }
 
 /* ───────── Responsive ───────── */
-@media (max-width: 1100px) {
-  .occ__plate {
-    width: 132px;
-  }
-  .occ.is-on .occ__plate {
-    width: 196px;
-  }
-}
-
-/* phones/tablets: a swipeable row */
 @media (max-width: 900px) {
-  .occasions__head {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 120px;
-  }
-  .occasions__row {
-    align-items: stretch;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 110px var(--gutter) 10px;
-    margin: -110px calc(-1 * var(--gutter)) 0;
-    scrollbar-width: none;
-  }
-  .occasions__row::-webkit-scrollbar {
-    display: none;
-  }
-  .occ,
-  .occ.is-on {
-    flex: 0 0 76%;
-    scroll-snap-align: center;
-  }
-  .occ__card,
-  .occ.is-on .occ__card {
-    height: 500px;
-    padding-top: 130px;
-  }
-  .occ__plate,
-  .occ.is-on .occ__plate {
-    width: 190px;
-  }
-  .occasions__dots {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 26px;
-  }
-  .occasions__dots span {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: rgba(0, 107, 49, 0.2);
-    transition: all 0.5s var(--ease);
-  }
-  .occasions__dots span.is-on {
-    width: 26px;
-    background: var(--green);
+  .card {
+    flex-basis: 72vw;
   }
 }

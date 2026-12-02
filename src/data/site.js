@@ -1,4 +1,5 @@
 import img from '../assets/images.js'
+import birthdayRooftop from '../assets/img/birthday-rooftop.webp'
 
 export const contact = {
   phone: '+8801733356770',
@@ -118,14 +119,14 @@ export const occasions = [
   { title: 'Holud Nights', note: 'Colour, music and marigolds', image: img.holud, href: '/events/wedding' },
   { title: 'Corporate & AGM', note: 'Conferences, seminars, launches', image: img.corporate, href: '/venues' },
   { title: 'Fairs & Exhibitions', note: 'Layout, stalls and logistics', image: img.expo, href: '/events/fair-exhibitions' },
-  { title: 'Birthdays & Celebrations', note: 'Intimate or grand', image: img.birthday, href: '/venues' },
+  { title: 'Birthdays & Celebrations', note: 'Intimate or grand', image: birthdayRooftop, href: '/venues' },
 ]
 
 export const principles = [
-  { k: 'Client first', v: 'Everything we are is because of our guests. Every effort goes into serving you best.' },
-  { k: 'Detail, always', v: 'We focus on the small things and keep going until we see the smile on your face.' },
-  { k: 'Seamless service', v: 'One team, one plan — from the first enquiry to the last guest leaving.' },
-  { k: 'Safe & hygienic', v: 'Hygienic food and catering in a healthy, secure environment for all.' },
+  { k: 'Client first', v: 'Everything we are is because of our guests. Every plan, every menu and every detail is shaped around how you want your day to feel, and every effort goes into serving you best.' },
+  { k: 'Detail, always', v: 'We focus on the small things that make the biggest difference, from the first table setting to the last light of the evening, and we keep going until we see the smile on your face.' },
+  { k: 'Seamless service', v: 'One dedicated team and one clear plan, from your first enquiry and site visit through the big day itself, right up to the moment the last guest leaves happy.' },
+  { k: 'Safe & hygienic', v: 'Hygienic food and careful catering in a clean, healthy and secure building, watched over by CCTV around the clock, so you and your guests can simply relax and enjoy.' },
 ]
 
 export const amenities = [

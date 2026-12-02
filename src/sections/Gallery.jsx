@@ -26,7 +26,6 @@ export default function Gallery() {
     <section className="section gallery" id="gallery">
       <div className="container gallery__head">
         <div>
-          <Reveal as="p" className="eyebrow">Gallery</Reveal>
           <Lines className="title gallery__title" lines={[<>Moments at <em>Sky Square</em></>]} />
         </div>
         <Reveal delay={150}>

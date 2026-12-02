@@ -1,168 +1,399 @@
 /* ─────────────────────────────────────────────────────────────
-   Hero — one photograph, pinned while the page slides up over it
-   Source photo is 1672 × 941; both plates are locked to that ratio so
-   the pillar clip lines up perfectly with the back plate.
+   Hero: full-bleed photographs with the headline at the bottom left,
+   opened by the "SKY [window] SQUARE" loader.
    ───────────────────────────────────────────────────────────── */
 
+:root {
+  /* the same shade on the loader's last frame and on every slide, so the
+     hand-over from the loader to the hero is seamless */
+  --hero-shade: linear-gradient(
+    180deg,
+    rgba(7, 28, 17, 0.42) 0%,
+    rgba(7, 28, 17, 0.1) 30%,
+    rgba(7, 28, 17, 0.5) 72%,
+    rgba(7, 28, 17, 0.9) 100%
+  );
+}
+
+/* no scrolling while the loader plays */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
 .hero {
-  --focus: 50%; /* which horizontal point of the photo stays centred */
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 0;
+  display: flex;
+  flex-direction: column;
   height: 100svh;
   min-height: 600px;
   overflow: hidden;
   background: var(--green-950);
-  color: var(--ink);
+  color: #fff;
 }
 
-/* the photo stays exactly as it is while the next section covers it */
-.hero__frame {
+/* ───────── Slides ───────── */
+.hero__slides {
   position: absolute;
   inset: 0;
+  overflow: clip; /* the slides waiting off screen can never make the hero scroll sideways */
 }
 
-/* ───────── Scene ───────── */
-.hero__scene {
+/* the photographs slide sideways: the new one in, the current one out */
+.hero__slide {
   position: absolute;
   inset: 0;
-  container-type: size;
-  overflow: hidden;
-  background: var(--green-950);
-  /* opens once on load from the corridor's vanishing point */
-  clip-path: inset(44% 47% 44% 47%);
+  background-position: center;
+  background-size: cover;
+  will-change: transform;
+  transition: transform 1.3s cubic-bezier(0.77, 0, 0.18, 1);
 }
 
-.hero.is-ready .hero__scene {
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 1.5s var(--ease-in-out);
+.hero__slide.is-active {
+  z-index: 1;
+  transform: translate3d(0, 0, 0);
 }
 
-.hero__zoom {
-  position: absolute;
-  inset: 0;
-  transform-origin: 52% 50%;
-  transform: scale(1.32);
-}
+.hero__slide.is-out-left { transform: translate3d(-100%, 0, 0); }
+.hero__slide.is-out-right { transform: translate3d(100%, 0, 0); }
 
-.hero.is-ready .hero__zoom {
-  transform: none;
-  transition: transform 2.1s var(--ease);
+/* the slides waiting their turn sit just off screen, and get there without moving across it */
+.hero__slide.is-wait-right,
+.hero__slide.is-wait-left {
+  visibility: hidden;
+  transition: none;
 }
+.hero__slide.is-wait-right { transform: translate3d(100%, 0, 0); }
+.hero__slide.is-wait-left { transform: translate3d(-100%, 0, 0); }
 
-/* Shared plate geometry: covers the stage like object-fit: cover, but stays aspect-locked */
-.hero__plate {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(100cqw, 177.69cqh);
-  aspect-ratio: 1672 / 941;
-  transform: translate(calc(-1 * var(--focus)), -50%);
-}
-
-.hero__plate img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Near column cut from the same photo (measured on the 1672 × 941 source) */
-.hero__plate--pillar {
-  z-index: 3;
-  pointer-events: none;
-  clip-path: inset(39.5% 31.8% 11.6% 62.85%);
-}
-
-/* ───────── The name ───────── */
-.hero__word-wrap {
-  position: absolute;
-  inset: 0;
+/* ───────── Content ───────── */
+.hero__content {
+  position: relative;
   z-index: 2;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 6svh;
-  pointer-events: none;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px var(--gutter) clamp(40px, 7vh, 64px);
+}
+
+.hero__inner {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.hero__eyebrow {
+  opacity: 0;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hero__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  margin-top: 22px;
+}
+
+.hero__title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.012em;
+  color: #fff;
+}
+
+.hero__line {
+  display: block;
 }
 
 .hero__word {
-  display: flex;
-  gap: 0.22em;
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(96px, 19.5vw, 340px);
-  line-height: 0.9;
-  letter-spacing: -0.035em;
-  color: #ffffff;
-  text-shadow: 0 4px 40px rgba(7, 28, 17, 0.25);
-  white-space: nowrap;
-}
-
-.hero__word-part {
-  display: inline-flex;
-}
-
-.hero__word-part:last-child {
-  font-style: italic;
-  font-weight: 400;
-}
-
-.hero__char-mask {
   display: inline-block;
-  overflow: hidden;
-  padding: 0.06em 0.02em 0.22em;
-  margin: -0.06em -0.02em -0.22em;
+  margin-right: 0.24em;
+  opacity: 0;
+  transform: translateY(0.55em);
 }
 
-.hero__char {
-  display: inline-block;
-  transform: translateY(115%);
+.hero__word:last-child {
+  margin-right: 0;
 }
 
-.hero.is-ready .hero__char {
+/* the words rise in one after another: straight after the loader, and again
+   each time a new photograph slides in (its headline arrives with it) */
+.hero.is-in .hero__word {
+  animation: hero-word-in 1.1s var(--ease) both;
+  animation-delay: calc(0.45s + var(--i) * 85ms);
+}
+
+.hero.is-in .hero__title.is-first .hero__word {
+  animation-delay: calc(0.15s + var(--i) * 85ms);
+}
+
+@keyframes hero-word-in {
+  from { opacity: 0; transform: translateY(0.55em); }
+  to { opacity: 1; transform: none; }
+}
+
+/* the old words and line lift away as their photograph leaves */
+.hero__title.is-leaving,
+.hero__eyebrow.is-leaving {
+  pointer-events: none;
+  animation: hero-text-out 0.6s var(--ease-in-out) both;
+}
+
+.hero__title.is-leaving .hero__word {
+  animation: none;
+  opacity: 1;
   transform: none;
-  transition: transform 1.3s var(--ease);
-  transition-delay: calc(1s + var(--i) * 55ms);
 }
 
-/* ───────── Veil: keeps the nav legible on top ───────── */
-.hero__veil {
+@keyframes hero-text-out {
+  to { opacity: 0; transform: translateY(-0.4em); }
+}
+
+/* the old and the new text share one place */
+.hero__stack {
+  display: grid;
+  flex: 1;
+}
+
+.hero__stack > * {
+  grid-area: 1 / 1;
+}
+
+.hero__stack--eyebrow {
+  flex: none;
+}
+
+/* the line above the headline rises in with it */
+.hero.is-in .hero__eyebrow:not(.is-leaving) {
+  animation: hero-eyebrow-in 1.2s var(--ease) 0.3s both;
+}
+
+@keyframes hero-eyebrow-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* eyebrow, arrows and rule: a soft rise */
+.hero-fade {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.hero.is-in .hero-fade {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 1.2s var(--ease),
+    transform 1.2s var(--ease);
+}
+
+.hero.is-in .hero__arrows { transition-delay: 0.6s; }
+
+.hero__arrows {
+  display: flex;
+  flex-shrink: 0;
+  gap: 20px;
+  padding-bottom: 0.6em;
+}
+
+.hero__arrows button {
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease;
+}
+
+.hero__arrows button:hover {
+  color: #fff;
+}
+
+.hero__arrows svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ───────── Loader ─────────
+   0.15s  the words rise out of their masks
+   0.9s   the window opens between them
+   1.6s   the window flicks through the venue
+   2.55s  the window grows to fill the screen
+   3.6s   the loader is removed; the hero is the same frame underneath */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f3f0e9;
+  pointer-events: none;
+}
+
+.loader__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1em;
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 11vw, 12rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--green-950);
+}
+
+/* each word takes its own width, so SKY [window] SQUARE sits centred with the
+   same empty space on both sides */
+.loader__word {
+  display: flex;
+  overflow: hidden;
+  padding: 0.1em 0 0.16em;
+  animation: loader-words 3.6s var(--ease-in-out) both;
+}
+
+.loader__word--start {
+  --away: -0.05em;
+}
+
+.loader__word--end {
+  --away: 0.05em;
+}
+
+.loader__word span {
+  display: block;
+  transform: translateY(110%);
+  animation: loader-rise 0.9s var(--ease) 0.15s forwards;
+}
+
+.loader__word--end span {
+  animation-delay: 0.23s;
+}
+
+.loader__box {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 1em;
+  margin: 0 0.08em;
+  animation: loader-box 3.6s linear forwards;
+}
+
+.loader__grow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  animation: loader-grow 3.6s linear forwards;
+}
+
+.loader__cover,
+.loader__peek {
   position: absolute;
   inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 28, 17, 0.62) 0%, rgba(7, 28, 17, 0.18) 13%, rgba(7, 28, 17, 0) 24%);
+  background-position: center;
+  background-size: cover;
+}
+
+.loader__peek--0 {
+  z-index: 3;
+  animation: loader-peek-0 3.6s linear forwards;
+}
+
+.loader__peek--1 {
+  z-index: 2;
+  animation: loader-peek-1 3.6s linear forwards;
+}
+
+@keyframes loader-rise {
+  to { transform: translateY(0); }
+}
+
+/* the words part as the window opens, and fade as it takes over */
+@keyframes loader-words {
+  0%, 25% { opacity: 1; transform: translateX(0); }
+  44% { opacity: 1; transform: translateX(var(--away)); }
+  72% { opacity: 1; transform: translateX(var(--away)); }
+  82%, 100% { opacity: 0; transform: translateX(var(--away)); }
+}
+
+/* the window: closed, then a square, then wider than the screen */
+@keyframes loader-box {
+  0%, 25% { width: 0; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  44% { width: 1em; }
+  71% { width: 1em; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
+  97%, 100% { width: 110vw; }
+}
+
+/* the window sits a little off the screen's centre (the words differ in width),
+   so as it grows it also slides by --shift to end exactly centred on the screen */
+@keyframes loader-grow {
+  0%, 71% { width: 100%; height: 100%; transform: translate(-50%, -50%); animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); }
+  97%, 100% { width: 100vw; height: 100dvh; transform: translate(calc(-50% + var(--shift, 0px)), -50%); }
+}
+
+@keyframes loader-peek-0 {
+  0%, 52% { opacity: 1; }
+  58%, 100% { opacity: 0; }
+}
+
+@keyframes loader-peek-1 {
+  0%, 63% { opacity: 1; }
+  69%, 100% { opacity: 0; }
 }
 
 /* ───────── Responsive ───────── */
 @media (max-width: 700px) {
-  /* keep the pillar in frame and stack the name around it */
-  .hero {
-    --focus: 55.5%;
-  }
-  .hero__word {
+  .hero__row {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    font-size: 26vw;
-    line-height: 0.88;
+    align-items: stretch;
+    gap: 28px;
   }
-  .hero__word-part:last-child {
-    margin-left: 0.12em;
+  .hero__eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
   }
-  .hero__word-wrap {
-    padding-top: 4svh;
+  .hero__arrows {
+    justify-content: space-between;
+    padding-bottom: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__scene,
-  .hero.is-ready .hero__scene {
-    clip-path: none;
-  }
-  .hero__zoom,
-  .hero.is-ready .hero__zoom {
+  .hero__title.is-leaving,
+  .hero__eyebrow.is-leaving { display: none; }
+  .loader { display: none; }
+  .hero__slide { transition-duration: 0.01ms; }
+  .hero__word,
+  .hero__eyebrow,
+  .hero-fade {
+    opacity: 1;
     transform: none;
+    animation: none !important;
   }
 }

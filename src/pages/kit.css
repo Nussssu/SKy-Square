@@ -1,0 +1,431 @@
+/* ─────────────────────────────────────────────────────────────
+   Inner pages — the same look as the home page: sharp photos, serif titles,
+   the house greens, generous white space
+   ───────────────────────────────────────────────────────────── */
+
+.pg {
+  overflow-x: clip;
+}
+
+/* a lighter section rhythm for inner pages */
+.pg .section {
+  padding: clamp(72px, 9vw, 128px) 0;
+}
+
+/* ───────── Hero: a full-bleed photo, the title set low on the left ───────── */
+.pg-hero {
+  position: relative;
+  height: 82svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--green-950);
+  color: #ffffff;
+}
+
+.pg-hero--small {
+  height: 60svh;
+  min-height: 440px;
+}
+
+.pg-hero__media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.08);
+}
+
+.pg-hero.is-ready .pg-hero__media {
+  transform: none;
+  transition: transform 2.4s var(--ease);
+}
+
+.pg-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pg-hero__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 28, 17, 0.55) 0%, rgba(7, 28, 17, 0) 30%),
+    linear-gradient(0deg, rgba(7, 28, 17, 0.7) 0%, rgba(7, 28, 17, 0.1) 55%);
+}
+
+.pg-hero__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(40px, 8svh, 88px);
+  z-index: 1;
+}
+
+.pg-hero__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 112px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+}
+
+.pg-hero__title span {
+  display: inline-block;
+  transform: translateY(105%);
+}
+
+.pg-hero.is-ready .pg-hero__title span {
+  transform: none;
+  transition: transform 1.3s var(--ease) 0.3s;
+}
+
+.pg-hero__text {
+  margin: 18px 0 0;
+  max-width: 46ch;
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.6vw, 26px);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 0;
+}
+
+.pg-hero.is-ready .pg-hero__text {
+  opacity: 1;
+  transition: opacity 1.2s var(--ease) 0.8s;
+}
+
+/* ───────── Section title ───────── */
+.pg-head {
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.pg-head--center {
+  text-align: center;
+}
+
+.pg-head--center .pg-head__text {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pg-head__title {
+  margin: 0;
+}
+
+.pg-head__text {
+  margin-top: 20px;
+}
+
+.pg-head--light {
+  color: #ffffff;
+}
+
+.pg-head--light .pg-head__text {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ───────── Story: large serif words beside one tall photo ───────── */
+.pg-story__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 24px;
+  align-items: center;
+}
+
+.pg-story__words {
+  grid-column: 1 / span 7;
+}
+
+.pg-story__photo {
+  grid-column: 8 / -1;
+  justify-self: end;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 0.8;
+  overflow: hidden;
+}
+
+.pg-story__grid.is-flip .pg-story__words {
+  grid-column: 6 / -1;
+  grid-row: 1;
+}
+
+.pg-story__grid.is-flip .pg-story__photo {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  justify-self: start;
+}
+
+.pg-story__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pg-story__text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--green);
+}
+
+.pg-story__lead {
+  text-transform: uppercase;
+}
+
+.pg-story__more {
+  margin-top: 32px;
+  font-size: 16.5px;
+  color: var(--ink-2);
+}
+
+/* ───────── Band: a full-width photo with centred words ───────── */
+.pg-band {
+  padding: 0;
+}
+
+.pg-band__inner {
+  position: relative;
+  height: clamp(420px, 62svh, 620px);
+  overflow: hidden;
+}
+
+.pg-band__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pg-band__veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 28, 17, 0.5);
+}
+
+.pg-band__copy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.pg-band__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.6vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.pg-band__text {
+  margin: 24px 0 0;
+  max-width: 44ch;
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.6vw, 26px);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.pg-band__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(28px, 5svh, 48px);
+  height: 58px;
+  padding: 0 26px;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.4s var(--ease);
+}
+
+.pg-band__btn:hover {
+  background: var(--green-800);
+}
+
+/* ───────── Cards: sharp photos, a corner arrow on links ───────── */
+.pg-cards {
+  display: grid;
+  gap: 24px;
+}
+
+.pg-cards--2 { grid-template-columns: repeat(2, 1fr); }
+.pg-cards--3 { grid-template-columns: repeat(3, 1fr); }
+.pg-cards--4 { grid-template-columns: repeat(4, 1fr); }
+
+.pg-card {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+.pg-card__img {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+  background: var(--ivory);
+}
+
+.pg-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.pg-card.is-link:hover .pg-card__img img {
+  transform: scale(1.05);
+}
+
+.pg-card__go {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #ffffff;
+  color: var(--green);
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+.pg-card.is-link:hover .pg-card__go {
+  background: var(--green);
+  color: #ffffff;
+}
+
+.pg-card__title {
+  margin: 22px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.pg-card__text {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ───────── Specs ───────── */
+.pg-specs {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.pg-specs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pg-specs dt {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pg-specs dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  text-align: right;
+  color: var(--green-950);
+}
+
+/* ───────── Contact list ───────── */
+.pg-contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.pg-contact li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+.pg-contact svg {
+  margin-top: 3px;
+  color: var(--green);
+}
+
+.pg-contact address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+}
+
+.pg-contact a:hover {
+  color: var(--green);
+}
+
+/* ───────── Shared bits ───────── */
+.pg-tint {
+  background: var(--green-900);
+  color: #ffffff;
+}
+
+.pg-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pg-story__words,
+  .pg-story__photo,
+  .pg-story__grid.is-flip .pg-story__words,
+  .pg-story__grid.is-flip .pg-story__photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .pg-story__photo {
+    max-width: none;
+    margin-top: 40px;
+    aspect-ratio: 4 / 3;
+  }
+  .pg-cards--3,
+  .pg-cards--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pg-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pg-cards--2,
+  .pg-cards--3,
+  .pg-cards--4 {
+    grid-template-columns: 1fr;
+  }
+}

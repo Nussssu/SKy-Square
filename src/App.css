@@ -8,5 +8,13 @@
   position: relative;
   z-index: 1;
   background: var(--paper);
-  box-shadow: 0 -40px 80px -40px rgba(7, 28, 17, 0.35);
+}
+
+/* the page lies over the footer (see Footer.css) and lifts away at the end to
+   uncover it; a soft shadow along its bottom edge gives it a little depth */
+main {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  box-shadow: 0 30px 60px -20px rgba(7, 28, 17, 0.45);
 }

@@ -1,120 +1,199 @@
-import { useState } from 'react'
-import Reveal, { Lines } from '../components/Reveal.jsx'
-import { Arrow } from '../components/Icons.jsx'
+import { useEffect, useRef } from 'react'
+import Reveal from '../components/Reveal.jsx'
+import { ArrowUpRight } from '../components/Icons.jsx'
 import { occasions } from '../data/site.js'
+import img from '../assets/images.js'
 import './Occasions.css'
 
 /*
- * Occasions — a row of widget cards. Each photo is cut into a circle that sits
- * on the card's top edge. The selected card turns logo-green, grows, and opens
- * up its details; the others wait in a pale green. Click, hover, arrows or the
- * keyboard move the selection.
+ * Occasions — a heading, then a band with a row of occasions (title
+ * and arrow, a photo, a line of words) that the page scroll carries sideways while the white stage stays pinned.
+ *
+ * Every line of copy comes from the current site (event, hall, catering pages).
  */
-
-// what each occasion is held in — from the current site's hall and event pages
-const DETAILS = [
-  [['Halls', 'Premium · Platinum'], ['Guests', '700+ to 1,000+'], ['Catering', 'In-house']],
-  [['Halls', 'Premium · Platinum'], ['Setting', 'Holud night'], ['Catering', 'In-house']],
-  [['Halls', 'Premium · Platinum'], ['For', 'AGMs, seminars, launches'], ['Parking', '100+ spaces']],
-  [['Space', 'Up to 16,000 sq ft'], ['For', 'Fairs, expos, stalls'], ['Security', '24/7 CCTV']],
-  [['Halls', 'Premium · Platinum'], ['Size', 'Intimate or grand'], ['Catering', 'In-house']],
+const STORY = [
+  {
+    small: 'Weddings &',
+    big: 'Receptions',
+    halls: 'Premium · Platinum',
+    badge: ['1,000+', 'guests'],
+    text: 'From large galas to small banquets, Sky Square Convention Hall welcomes your special events with care and professionalism.',
+    label: 'Atmosphere and Decor',
+    sides: [img.weddingDecor, img.banquetLights],
+  },
+  {
+    small: 'Holud',
+    big: 'Nights',
+    halls: 'Premium · Platinum',
+    badge: ['In-house', 'catering'],
+    text: 'Sky Square Convention Hall is a graceful place for Wedding, Reception and Holud night.',
+    label: 'The Venue of Choice',
+    sides: [img.catering, img.weddingCandle],
+  },
+  {
+    small: 'Corporate &',
+    big: 'AGM',
+    halls: 'Premium · Platinum',
+    badge: ['700+', 'seats'],
+    text: 'Combining contemporary design, spacious arrangements, and premium hospitality, Premium Hall provides the perfect setting for both corporate and social events.',
+    label: 'Hall 1 · Premium',
+    sides: [img.hallPlatinum, img.interiorTables],
+  },
+  {
+    small: 'Fairs &',
+    big: 'Exhibitions',
+    halls: 'Up to 16,000 sq ft',
+    badge: ['16,000', 'sq ft'],
+    text: 'Our halls are well suited for fairs, expos and exhibitions. Talk to us and we will help you arrange the layout, stalls and logistics that suit you.',
+    label: 'Fair & Exhibitions',
+    sides: [img.aerial, img.entrance],
+  },
+  {
+    small: 'Birthdays &',
+    big: 'Celebrations',
+    halls: 'Premium · Platinum',
+    badge: ['100+', 'parking'],
+    text: 'Our catering team serves food and beverages for all kinds of functions, including corporate events, weddings and birthdays.',
+    label: 'Sky Square Catering',
+    sides: [img.restaurant, img.banquetLights],
+  },
 ]
 
+/* the heading as one long line, repeated, with an occasion's photo between phrases */
+const PHRASES = [
+  { text: 'Made for the days', accent: false },
+  { text: "you'll remember.", accent: true },
+]
+// one run of the line, then the same run again, so the endless glide loops seamlessly
+const RUN = Array.from({ length: 3 }, (_, r) =>
+  PHRASES.map((p, k) => ({ ...p, img: occasions[(r * 2 + k) % occasions.length].image })),
+).flat()
+const MARQUEE = [...RUN, ...RUN]
+
+// the cards in the row: the birthday card sits in the middle (where Corporate
+// was) and Corporate moves to the end
+const ORDER = [0, 1, 4, 3, 2]
+const CARDS = ORDER.map((i) => ({ ...occasions[i], text: STORY[i].text }))
+
 export default function Occasions() {
-  const [active, setActive] = useState(0)
-  const count = occasions.length
-  const go = (d) => setActive((a) => (a + d + count) % count)
+  const marqRef = useRef(null)
+  const trackRef = useRef(null)
+
+  // the heading line glides towards the left all the time (a CSS animation); as the
+  // page scrolls, its photos turn gently one way and the other (transform only)
+  useEffect(() => {
+    const marq = marqRef.current
+    const track = trackRef.current
+    const pics = [...track.querySelectorAll('.occasions__pic')]
+    let raf = 0
+    const render = () => {
+      raf = 0
+      const r = marq.getBoundingClientRect()
+      const vh = window.innerHeight
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)))
+      pics.forEach((el, i) => {
+        const turn = (i % 2 ? -1 : 1) * (6 - 12 * p)
+        el.style.transform = `rotate(${turn.toFixed(2)}deg)`
+      })
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(render)
+    }
+    render()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  const bandRef = useRef(null)
+  const rowRef = useRef(null)
+
+  // the row follows the page scroll: scrolling down carries it right to left,
+  // scrolling back up carries it left to right (transform only, so it stays smooth)
+  useEffect(() => {
+    const band = bandRef.current
+    const row = rowRef.current
+    let raf = 0
+    let shift = 0
+
+    // the band is as tall as one screen plus the row's sideways travel, and its
+    // white stage stays pinned while the row crosses it
+    const measure = () => {
+      shift = Math.max(0, row.scrollWidth - band.clientWidth)
+      band.style.height = `${window.innerHeight + shift}px`
+    }
+    const render = () => {
+      raf = 0
+      const r = band.getBoundingClientRect()
+      const vh = window.innerHeight
+      const span = r.height - vh
+      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0
+      row.style.transform = `translate3d(${(-shift * p).toFixed(1)}px, 0, 0)`
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(render)
+    }
+    const onResize = () => {
+      measure()
+      onScroll()
+    }
+
+    measure()
+    render()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    window.addEventListener('load', onResize)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+      window.removeEventListener('load', onResize)
+    }
+  }, [])
 
   return (
     <section className="section occasions" id="occasions">
-      <div className="container">
-        <div className="occasions__head">
-          <div>
-            <Reveal as="p" className="eyebrow">Occasions</Reveal>
-            <Lines className="title occasions__title" lines={['Made for the days', <>you&apos;ll <em>remember.</em></>]} />
-          </div>
-          <Reveal className="occasions__nav" delay={150}>
-            <span className="occasions__count">
-              <strong>{String(active + 1).padStart(2, '0')}</strong> / {String(count).padStart(2, '0')}
+      {/* ───── The heading: one long line with photos, moved by the scroll ───── */}
+      <h2 className="occasions__marquee" ref={marqRef} aria-label="Made for the days you'll remember.">
+        <span className="occasions__track" ref={trackRef} aria-hidden="true">
+          {MARQUEE.map((m, i) => (
+            <span className="occasions__piece" key={i}>
+              <span className={m.accent ? 'is-accent' : ''}>{m.text}</span>
+              <span className="occasions__pic">
+                <img src={m.img} alt="" loading="lazy" />
+              </span>
             </span>
-            <button className="occasions__btn" onClick={() => go(-1)} aria-label="Previous occasion">
-              <Arrow style={{ transform: 'rotate(180deg)' }} />
-            </button>
-            <button className="occasions__btn" onClick={() => go(1)} aria-label="Next occasion">
-              <Arrow />
-            </button>
-          </Reveal>
-        </div>
-
-        <ul
-          className="occasions__row"
-          onScroll={(e) => {
-            // on phones the row is swiped: the card nearest the middle becomes the selected one
-            const row = e.currentTarget
-            if (row.scrollWidth <= row.clientWidth) return
-            const mid = row.scrollLeft + row.clientWidth / 2
-            let best = 0
-            let dist = Infinity
-            ;[...row.children].forEach((li, i) => {
-              const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid)
-              if (d < dist) {
-                dist = d
-                best = i
-              }
-            })
-            if (best !== active) setActive(best)
-          }}
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowRight') go(1)
-            if (e.key === 'ArrowLeft') go(-1)
-          }}
-        >
-          {occasions.map((o, i) => {
-            const on = i === active
-            return (
-              <Reveal as="li" key={o.title} delay={i * 90} className={`occ ${on ? 'is-on' : ''}`}>
-                <div
-                  className="occ__card"
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={on}
-                  aria-label={o.title}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  onClick={() => setActive(i)}
-                >
-                  <div className="occ__pattern" aria-hidden="true" />
-
-                  <div className="occ__plate">
-                    <img src={o.image} alt="" loading="lazy" />
-                  </div>
-
-                  <span className="occ__no">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="occ__title">{o.title}</h3>
-                  <p className="occ__note">{o.note}</p>
-
-                  <dl className="occ__details">
-                    {DETAILS[i].map(([k, v]) => (
-                      <div key={k}>
-                        <dt>{k}</dt>
-                        <dd>{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <a href={o.href} className="occ__cta" tabIndex={on ? 0 : -1}>
-                    Plan this event <Arrow width={14} height={14} />
-                  </a>
-                </div>
-              </Reveal>
-            )
-          })}
-        </ul>
-
-        <div className="occasions__dots" aria-hidden="true">
-          {occasions.map((o, i) => (
-            <span key={o.title} className={i === active ? 'is-on' : ''} />
           ))}
+        </span>
+      </h2>
+
+      {/* ───── The band: a pinned white stage the row crosses ───── */}
+      <div className="band" ref={bandRef}>
+        <div className="band__inner">
+          <div className="container band__bar">
+            <p className="band__label">All occasions</p>
+          </div>
+
+          <ul className="band__row" ref={rowRef}>
+            {CARDS.map((oc, i) => (
+              <Reveal as="li" key={oc.title} delay={i * 90} className="card">
+                <a className="card__link" href={oc.href}>
+                  <div className="card__head">
+                    <h4 className="card__title">{oc.title}</h4>
+                    <span className="card__go" aria-hidden="true">
+                      <ArrowUpRight width={26} height={26} />
+                    </span>
+                  </div>
+                  <div className="card__media">
+                    <img src={oc.image} alt="" loading="lazy" />
+                  </div>
+                  <p className="card__text">{oc.text}</p>
+                </a>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

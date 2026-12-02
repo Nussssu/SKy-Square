@@ -1,54 +1,62 @@
-import Reveal, { Lines } from '../components/Reveal.jsx'
+import Reveal from '../components/Reveal.jsx'
 import { Arrow } from '../components/Icons.jsx'
-import { useParallax } from '../hooks/useParallax.js'
 import { principles } from '../data/site.js'
 import img from '../assets/images.js'
 import './Mandate.css'
 
+/*
+ * Mandate — two columns, like the reference: on the right one photograph that
+ * stays in place; on the left our promise under a square emblem, then the values
+ * rise up one after another as the page scrolls past the photo.
+ */
+
 export default function Mandate() {
-  const mark = useParallax(0.18)
-
   return (
-    <section className="section promise" id="promise">
-      <div className="promise__mark-wrap" aria-hidden="true">
-        <img ref={mark} className="promise__mark" src={img.logoMark} alt="" />
-      </div>
+    <section className="section promise" id="promise" aria-label="Our mandate">
+      <div className="container promise__grid">
+        <div className="promise__left">
+          {/* the promise, set like a house emblem */}
+          <div className="promise__block promise__block--lead">
+            <Reveal className="promise__emblem">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <rect x="2" y="2" width="196" height="196" />
+              </svg>
+              <img src={img.logoMark} alt="" />
+            </Reveal>
 
-      <div className="container promise__inner">
-        <Reveal as="p" className="eyebrow eyebrow--light">Our mandate</Reveal>
+            <Reveal as="h2" className="promise__quote" delay={120}>
+              To deliver memorable events and warm, professional hospitality to every guest.
+            </Reveal>
 
-        <Lines
-          as="blockquote"
-          className="promise__quote"
-          step={100}
-          lines={[
-            'To deliver memorable events',
-            <>and <em>warm, professional</em></>,
-            'hospitality to every guest.',
-          ]}
-        />
+            <Reveal delay={320}>
+              <a href="/mission-and-values" className="promise__link">
+                Mission &amp; values <Arrow width={15} height={15} />
+              </a>
+            </Reveal>
+          </div>
 
-        <div className="promise__row">
-          <Reveal as="p" className="promise__vision" delay={100}>
-            <span>Our vision</span>
-            To be one of Asia&apos;s top-performing convention centres.
-          </Reveal>
-          <Reveal delay={200}>
-            <a href="/mission-and-values" className="btn btn--ghost">
-              Mission &amp; values <Arrow />
-            </a>
-          </Reveal>
+          {/* the values, one after another */}
+          {principles.map((p, i) => (
+            <div className="promise__block" key={p.k}>
+              <Reveal className="promise__value">
+                <span className="promise__no">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{p.k}</h3>
+                <p>{p.v}</p>
+              </Reveal>
+            </div>
+          ))}
         </div>
 
-        <ol className="promise__grid">
-          {principles.map((p, i) => (
-            <Reveal as="li" key={p.k} delay={i * 110}>
-              <span className="promise__no">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{p.k}</h3>
-              <p>{p.v}</p>
-            </Reveal>
-          ))}
-        </ol>
+        {/* the photo that stays in place */}
+        <div className="promise__right">
+          <div className="promise__photo">
+            <img
+              src={img.interiorTables}
+              alt="Banquet tables laid with flowers under warm ceiling lights, ready for guests"
+              loading="lazy"
+            />
+          </div>
+        </div>
       </div>
     </section>
   )

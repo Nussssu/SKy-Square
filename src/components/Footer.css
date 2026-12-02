@@ -1,5 +1,9 @@
+/* the footer waits underneath the page, pinned to the bottom of the screen; the
+   page (main) lies over it and lifts away at the end, uncovering it */
 .footer {
-  position: relative;
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
   background: var(--green-950);
   color: rgba(255, 255, 255, 0.72);
   padding-top: clamp(72px, 9vw, 120px);
@@ -16,10 +20,9 @@
 
 .footer__top {
   display: grid;
-  grid-template-columns: 4fr 8fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: clamp(40px, 5vw, 80px);
   padding-bottom: 64px;
-  border-bottom: 1px solid var(--line-light);
 }
 
 .footer__tagline {
@@ -57,10 +60,13 @@
   color: var(--green);
 }
 
+/* the link columns are only as wide as their words and sit packed to the left,
+   evenly spaced; the Contact column takes the room that's left */
 .footer__cols {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(3, max-content) minmax(0, 1fr);
+  column-gap: clamp(40px, 5vw, 80px);
+  row-gap: 32px;
 }
 
 .footer__col h4 {
@@ -82,51 +88,25 @@
   font-size: 14.5px;
 }
 
-.footer__contact {
+/* address, phone and email, under the Contact links */
+.footer__reach {
   display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 28px 0;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
   font-size: 14px;
+  line-height: 1.55;
 }
 
-.footer__contact address {
+.footer__reach address {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
   font-style: normal;
-  max-width: 60ch;
 }
 
-.footer__contact div {
-  display: flex;
-  gap: 28px;
-  flex-shrink: 0;
+.footer__reach a {
   color: var(--ivory);
-}
-
-/* Giant wordmark */
-.footer__word {
-  display: flex;
-  justify-content: center;
-  padding: 0 var(--gutter);
-  font-family: var(--serif);
-  font-size: clamp(64px, 16.5vw, 260px);
-  line-height: 0.8;
-  letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
-  user-select: none;
-  white-space: nowrap;
-  overflow: hidden;
-  padding-top: 20px;
-}
-
-.footer__word span {
-  display: inline-block;
-  transform: translateY(100%);
-  transition: transform 1.3s var(--ease) calc(var(--i) * 45ms);
-}
-
-.footer__word.is-in span {
-  transform: none;
 }
 
 .footer__bottom {
@@ -147,14 +127,8 @@
 
 @media (max-width: 700px) {
   .footer__cols {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
     row-gap: 40px;
-  }
-  .footer__contact {
-    flex-direction: column;
-  }
-  .footer__contact div {
-    flex-direction: column;
-    gap: 6px;
   }
 }

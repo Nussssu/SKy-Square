@@ -36,6 +36,7 @@ export function useSmoothScroll({ ease = 0.1 } = {}) {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return // pinch-zoom / sideways scroll
       if (e.target.closest && e.target.closest('.drawer')) return // the mobile menu scrolls on its own
       e.preventDefault()
+      if (document.documentElement.classList.contains('is-loading')) return // the hero loader is playing
       const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1
       if (!raf) current = window.scrollY
       target = Math.min(max(), Math.max(0, target + e.deltaY * unit))

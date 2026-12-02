@@ -2,7 +2,6 @@ import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Hero from './sections/Hero.jsx'
 import Intro from './sections/Intro.jsx'
-import Facts from './sections/Facts.jsx'
 import Expand from './sections/Expand.jsx'
 import Halls from './sections/Halls.jsx'
 import Occasions from './sections/Occasions.jsx'
@@ -25,16 +24,15 @@ export default function App() {
         <div className="stack">
           <Hero />
           <div className="stack__panel">
-            <Facts />
             <Intro />
           </div>
         </div>
-        <Expand />
         <Halls />
         <Occasions />
         <Mandate />
         <Amenities />
         <Gallery />
+        <Expand />
         <Visit />
       </main>
       <Footer />

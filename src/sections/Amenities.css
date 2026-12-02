@@ -3,15 +3,12 @@
 }
 
 .amenities__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 40px;
   margin-bottom: 64px;
+  text-align: center;
 }
 
 .amenities__title {
-  margin-top: 26px;
+  margin-top: 0;
 }
 
 .amenities__grid {
@@ -44,6 +41,18 @@
 
 .amenity:hover .amenity__img img {
   transform: scale(1.06);
+}
+
+/* the catering photo (first card) is mostly white above the food, which reads as
+   empty background: fill the frame from the bottom of the photo to crop it away */
+.amenity:first-child .amenity__img img {
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  transform: scale(1.45);
+}
+
+.amenity:first-child:hover .amenity__img img {
+  transform: scale(1.52);
 }
 
 .amenity__body {

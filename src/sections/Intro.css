@@ -1,123 +1,81 @@
+/* ─────────────────────────────────────────────────────────────
+   Intro — large serif welcome on the left, one tall photo on the right
+   ───────────────────────────────────────────────────────────── */
+
 .intro__grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 24px;
-  row-gap: 72px;
+  align-items: center;
 }
 
-.intro__head {
+.intro__words {
   grid-column: 1 / span 7;
-}
-
-.intro__title {
-  margin-top: 26px;
-}
-
-.intro__copy {
-  grid-column: 8 / span 5;
-  align-self: end;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 1.1em;
 }
 
-.intro__sub {
-  font-size: 15px;
-  color: var(--muted);
-  max-width: 44ch;
-}
-
-.intro__media {
-  grid-column: 1 / -1;
-  position: relative;
-  padding-bottom: 96px;
-}
-
-.intro__img {
-  position: relative;
-  overflow: hidden;
-  background: var(--ivory);
-}
-
-.intro__img--big {
-  width: 74%;
-  aspect-ratio: 16 / 9.5;
-}
-
-.intro__img--small {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 31%;
-  aspect-ratio: 4 / 5;
-  outline: 12px solid var(--paper);
-  z-index: 1;
-}
-
-.intro__parallax {
-  position: absolute;
-  inset: -12% 0;
-  will-change: transform;
-}
-
-.intro__parallax img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.intro__caption {
-  margin-top: 16px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.intro__caption span {
+.intro__text {
+  margin: 0;
   font-family: var(--serif);
-  font-style: italic;
-  font-size: 15px;
-  margin-right: 6px;
+  font-size: clamp(26px, 2.6vw, 42px);
+  font-weight: 500;
+  line-height: 1.25;
   color: var(--green);
 }
 
-/* Desktop: words and both photos fit one screen, so the photo arriving from the
-   hero and the words that follow it are seen together */
+/* the opening sentence in capitals, as in the reference */
+.intro__lead {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.intro__photo {
+  grid-column: 9 / -1;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--ivory);
+}
+
+.intro__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%; /* keeps the aisle and the ceiling's centre in frame */
+}
+
+/* Desktop: the whole section fits one screen as it slides up over the hero */
 @media (min-width: 901px) {
   .intro {
     min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: calc(var(--nav-h) + 38px + 3svh);
-    padding-bottom: 5svh;
+    padding-top: calc(var(--nav-h) + 38px + 4svh);
+    padding-bottom: 6svh;
   }
-  .intro__grid {
-    row-gap: 4svh;
-  }
-  .intro__copy {
-    gap: 12px;
+  /* as large as the reference: about three-quarters of the screen's height */
+  .intro__photo {
+    grid-column: 8 / -1;
+    justify-self: end;
+    height: min(78svh, 780px);
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 0.77;
   }
 }
 
 @media (max-width: 900px) {
-  .intro__head,
-  .intro__copy {
+  .intro__words,
+  .intro__photo {
     grid-column: 1 / -1;
   }
-  .intro__grid {
-    row-gap: 40px;
+  .intro__photo {
+    margin-top: 40px;
   }
-  .intro__media {
-    padding-bottom: 72px;
-  }
-  .intro__img--big {
-    width: 88%;
-  }
-  .intro__img--small {
-    width: 42%;
-    outline-width: 8px;
-  }
-  .intro__caption {
-    max-width: 50%;
+  .intro__text {
+    font-size: 26px;
   }
 }
