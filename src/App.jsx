@@ -1,10 +1,10 @@
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Hero from './sections/Hero.jsx'
-import Intro from './sections/Intro.jsx'
 import Expand from './sections/Expand.jsx'
 import Halls from './sections/Halls.jsx'
 import Occasions from './sections/Occasions.jsx'
+import Reviews from './sections/Reviews.jsx'
 import Mandate from './sections/Mandate.jsx'
 import Amenities from './sections/Amenities.jsx'
 import Gallery from './sections/Gallery.jsx'
@@ -20,15 +20,12 @@ export default function App() {
       <span id="top" />
       <Navbar />
       <main>
-        {/* the hero stays pinned while this panel slides up over it */}
         <div className="stack">
           <Hero />
-          <div className="stack__panel">
-            <Intro />
-          </div>
         </div>
         <Halls />
         <Occasions />
+        <Reviews />
         <Mandate />
         <Amenities />
         <Gallery />

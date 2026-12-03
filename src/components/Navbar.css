@@ -58,20 +58,31 @@
 
 /* once the page moves, the strip and the name slide away; the Menu button stays */
 .nav--scrolled {
-  transform: translateY(-100%);
+  transform: none;
+}
+
+/* over the mint menu the name turns logo green */
+.nav--menu .logo--light .logo__mark,
+.nav--menu .logo--light .logo__word {
+  filter: none;
+}
+
+.nav--menu .logo--light .logo__tag {
+  color: var(--muted);
 }
 
 .nav__bar {
   display: flex;
   align-items: center;
-  height: var(--nav-h);
+  height: var(--bar-h, var(--nav-h));
   padding: 0 var(--gutter);
 }
 
 /* Announcement strip */
 .nav__notice {
-  background: var(--green); /* the same green as the Menu button */
-  color: rgba(255, 255, 255, 0.82);
+  background: var(--mint); /* the same mint as the Menu button */
+  color: rgba(7, 28, 17, 0.75);
+  border-bottom: 1px solid rgba(0, 107, 49, 0.12);
   font-size: 12.5px;
   letter-spacing: 0.02em;
 }
@@ -85,7 +96,7 @@
 }
 
 .nav__notice strong {
-  color: var(--brass-light);
+  color: var(--green);
   font-weight: 600;
 }
 
@@ -93,14 +104,14 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(0, 107, 49, 0.5);
   animation: pulse 2.4s var(--ease) infinite;
 }
 
 @keyframes pulse {
-  70% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+  70% { box-shadow: 0 0 0 8px rgba(0, 107, 49, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 107, 49, 0); }
 }
 
 .nav__notice-link {
@@ -109,8 +120,8 @@
   gap: 6px;
   margin-left: 14px;
   padding-left: 16px;
-  border-left: 1px solid var(--line-light);
-  color: var(--ivory);
+  border-left: 1px solid rgba(0, 107, 49, 0.2);
+  color: var(--green);
   font-weight: 600;
 }
 
@@ -134,14 +145,14 @@
   gap: 14px;
   height: 50px;
   padding: 0 18px 0 24px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  background: var(--green);
-  color: #ffffff;
+  border: 1px solid rgba(0, 107, 49, 0.3);
+  background: var(--mint);
+  color: var(--green);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  box-shadow: 0 10px 30px -14px rgba(7, 28, 17, 0.6);
+  box-shadow: 0 10px 30px -14px rgba(7, 28, 17, 0.35);
   transition:
     top 0.6s var(--ease),
     background-color 0.4s var(--ease),
@@ -157,12 +168,12 @@
 }
 
 .menu-btn:hover {
-  background: var(--green-800);
+  background: var(--mint-2);
 }
 
 .menu-btn.is-open {
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(0, 107, 49, 0.35);
   box-shadow: none;
 }
 
@@ -194,8 +205,8 @@
   position: fixed;
   inset: 0;
   z-index: 45;
-  background: var(--green); /* the same green as the Menu button */
-  color: #ffffff;
+  background: var(--mint); /* the same mint as the Menu button */
+  color: var(--green-900);
   clip-path: inset(0 0 100% 0);
   visibility: hidden;
   overflow-y: auto;
@@ -229,7 +240,7 @@
   width: min(30vw, 58svh);
   aspect-ratio: 1;
   overflow: hidden;
-  background: var(--green-800);
+  background: var(--mint-2);
   opacity: 0;
   transform: translateY(40px);
   transition:
@@ -260,7 +271,7 @@
 }
 
 .menu__rule {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 107, 49, 0.2);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.4s var(--ease);
@@ -339,7 +350,7 @@
 }
 
 .menu__contact p a {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(0, 107, 49, 0.5);
 }
 
 .menu__social {
@@ -347,7 +358,7 @@
   justify-content: center;
   gap: 18px;
   margin-top: 26px;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(0, 107, 49, 0.6);
 }
 
 .menu__social a {
@@ -355,7 +366,7 @@
 }
 
 .menu__social a:hover {
-  color: #ffffff;
+  color: var(--green);
 }
 
 /* ───────── Responsive ───────── */
@@ -413,6 +424,312 @@
     top: 14px;
   }
   .menu-btn__label {
+    display: none;
+  }
+}
+
+/* ───────── Menu links in the bar, and the "Reserve a date" CTA ───────── */
+.nav__bar {
+  gap: 32px;
+  /* frosted glass in a very light tint of the logo green */
+  background: rgba(230, 242, 235, 0.62);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(0, 107, 49, 0.14);
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease), height 0.4s var(--ease);
+}
+
+/* the name and the links in logo green, to read on the light glass */
+.nav .logo--light .logo__mark,
+.nav .logo--light .logo__word {
+  filter: none;
+}
+
+.nav .logo--light .logo__tag {
+  color: var(--green);
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 1.8vw, 30px);
+  flex: 1;
+}
+
+.nav__links a {
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--green-900);
+  transition: color 0.3s var(--ease);
+}
+
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+
+.nav__links a:hover {
+  color: var(--green);
+}
+
+.nav__links a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.nav-cta {
+  height: 46px;
+  padding: 0 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.nav__toggle {
+  display: none;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  background: var(--mint);
+  color: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+  transition: background-color 0.35s var(--ease);
+}
+
+.nav__toggle:hover {
+  background: #ffffff;
+}
+
+.nav__toggle span {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease), top 0.4s var(--ease);
+}
+
+.nav__toggle span:nth-child(1) { top: 19px; }
+.nav__toggle span:nth-child(2) { top: 26px; }
+.nav--open .nav__toggle span:nth-child(1) { top: 22.5px; transform: rotate(45deg); }
+.nav--open .nav__toggle span:nth-child(2) { top: 22.5px; transform: rotate(-45deg); }
+
+@media (max-width: 1180px) {
+  .nav__toggle {
+    display: block;
+  }
+  .nav__links {
+    position: absolute;
+    top: var(--bar-h, var(--nav-h));
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px var(--gutter) 24px;
+    background: rgba(230, 242, 235, 0.94);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid rgba(0, 107, 49, 0.14);
+    display: none;
+  }
+  .nav--open .nav__links {
+    display: flex;
+  }
+  .nav--open .nav__bar {
+    background: rgba(230, 242, 235, 0.94);
+  }
+  .nav__links a {
+    width: 100%;
+    padding: 14px 0;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(0, 107, 49, 0.14);
+  }
+  .nav__links a::after {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-cta {
+    height: 42px;
+    padding: 0 14px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .nav-cta svg {
+    display: none;
+  }
+  .nav__toggle {
+    width: 42px;
+    height: 42px;
+  }
+  .nav__toggle span:nth-child(1) { top: 17px; }
+  .nav__toggle span:nth-child(2) { top: 24px; }
+  .nav--open .nav__toggle span:nth-child(1),
+  .nav--open .nav__toggle span:nth-child(2) { top: 20.5px; }
+}
+
+/* ───────── Over a full-screen photo: no glass, just the words in white ───────── */
+.nav--clear .nav__bar {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+.nav--clear .logo--light .logo__mark,
+.nav--clear .logo--light .logo__word {
+  filter: brightness(0) invert(1);
+}
+
+.nav--clear .logo--light .logo__tag {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.nav--clear .nav__links a,
+.nav--clear .nav__links a:hover {
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(7, 28, 17, 0.45);
+}
+
+/* ───────── Shrinky sticky: the bar stays on top and slims down once the page moves ───────── */
+.nav {
+  --bar-h: var(--nav-h);
+}
+
+.nav--scrolled {
+  --bar-h: 64px;
+}
+
+.nav--scrolled .nav__bar {
+  box-shadow: 0 6px 24px -14px rgba(7, 28, 17, 0.35);
+}
+
+.logo__mark,
+.logo__word,
+.nav-cta {
+  transition:
+    filter 0.5s var(--ease),
+    width 0.4s var(--ease),
+    height 0.4s var(--ease),
+    background-color 0.35s var(--ease);
+}
+
+.nav--scrolled .logo__mark {
+  width: 32px;
+  height: 32px;
+}
+
+.nav--scrolled .logo__word {
+  width: 108px;
+}
+
+.nav--scrolled .nav-cta {
+  height: 40px;
+}
+
+@media (max-width: 560px) {
+  .nav--scrolled {
+    --bar-h: 58px;
+  }
+  .nav--scrolled .logo__mark {
+    width: 30px;
+    height: 30px;
+  }
+  .nav--scrolled .logo__word {
+    width: 96px;
+  }
+  .nav--scrolled .nav-cta {
+    height: 38px;
+  }
+}
+
+/* no shadow while the bar is clear over a photo */
+.nav--clear .nav__bar {
+  box-shadow: none;
+}
+
+/* over a section in the same light glass green: a white bar, the words stay green */
+.nav--onmint .nav__bar {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.nav--onmint .nav__links a {
+  color: var(--green-900);
+}
+
+.nav--onmint .nav__links a:hover {
+  color: var(--green);
+}
+
+/* ───────── Phones: "Reserve a date" as a tab on the right edge of the screen ───────── */
+.side-cta {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  /* the header keeps the logo and the menu button only */
+  .nav-cta {
+    display: none;
+  }
+
+  .side-cta {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 11px;
+    /* reads from bottom to top, flush against the screen's edge */
+    writing-mode: vertical-rl;
+    transform: translateY(-50%) rotate(180deg);
+    background: var(--mint);
+    color: var(--green);
+    border: 1.5px solid var(--green);
+    border-left: 0; /* after the turn, this is the side touching the screen's edge */
+    border-radius: 0;
+    box-shadow: 0 8px 24px -12px rgba(7, 28, 17, 0.4);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.35s var(--ease);
+  }
+
+  .side-cta svg {
+    transform: rotate(90deg); /* the arrow points up, along the tab */
+  }
+
+  .side-cta:hover,
+  .side-cta:active {
+    background: #ffffff;
+  }
+}
+
+
+/* phones: only the mark on the left, without the name */
+@media (max-width: 560px) {
+  .nav .logo__text {
     display: none;
   }
 }

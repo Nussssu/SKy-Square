@@ -30,6 +30,7 @@
 
 .ab-fact strong {
   display: block;
+  font-variant-numeric: tabular-nums; /* the digits keep their width while they count */
   font-family: var(--serif);
   font-size: clamp(40px, 4vw, 60px);
   font-weight: 500;
@@ -46,7 +47,7 @@
   color: var(--muted);
 }
 
-.ab-fact span {
+.ab-fact > span {
   display: block;
   margin-top: 10px;
   font-size: 14.5px;
@@ -335,9 +336,13 @@
 }
 
 .gl-tab.is-on {
-  background: var(--green);
+  background: var(--mint);
   border-color: var(--green);
-  color: #ffffff;
+  color: var(--green);
+}
+
+.gl-tab.is-on:hover {
+  background: #ffffff;
 }
 
 .gl-grid {
@@ -783,4 +788,75 @@
   .rs-photo--0 {
     grid-row: auto;
   }
+}
+
+/* ───────── Contact: the FAQ, title on the left, questions on the right ───────── */
+.ct-faq {
+  background: var(--mint); /* the light glass green of the navbar */
+}
+
+.ct-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: clamp(40px, 7vw, 120px);
+}
+
+/* the title stays in view while the questions scroll past */
+.ct-faq__head {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+
+.ct-faq .fq-list {
+  border-top-color: rgba(0, 107, 49, 0.2);
+}
+
+.ct-faq .fq-list li {
+  border-bottom-color: rgba(0, 107, 49, 0.2);
+}
+
+/* the title on one line, sized to the narrow column */
+.ct-faq__head .pg-head__title {
+  font-size: clamp(26px, 3.2vw, 50px);
+  white-space: nowrap;
+}
+
+/* the photo under the title, beside the questions */
+.ct-faq__head .pg-head {
+  margin-bottom: clamp(28px, 3vw, 40px);
+}
+
+.ct-faq__photo {
+  aspect-ratio: 4 / 5;
+  max-height: calc(100svh - var(--nav-h) - 260px);
+  min-height: 260px;
+  overflow: hidden;
+}
+
+.ct-faq__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 800px) {
+  .ct-faq__grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ct-faq__head {
+    position: static;
+  }
+  .ct-faq__photo {
+    aspect-ratio: 16 / 10;
+    max-height: none;
+    margin-bottom: 24px;
+  }
+}
+
+/* hall pages: the story section above already ends with a normal gap, so
+   "The details" doesn't add a second one on top */
+.pg .section.hl-details {
+  padding-top: clamp(32px, 4vw, 58px);
 }

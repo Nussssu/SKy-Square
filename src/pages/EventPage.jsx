@@ -24,7 +24,7 @@ export default function EventPage({ id }) {
 
       <section className="section ab-soft">
         <div className="container">
-          <Head title={['Choose', <>your <em>hall.</em></>]} />
+          <Head title={[<>Choose your <em>hall.</em></>]} />
           <Cards
             cols={2}
             items={halls.map((h) => ({

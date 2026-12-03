@@ -1,12 +1,14 @@
+import CountUp from '../components/CountUp.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { contact, facts, principles } from '../data/site.js'
+import { contact, facts } from '../data/site.js'
+import { Values } from '../sections/Mandate.jsx'
 import { about, photos } from '../data/pages.js'
-import { Page, PageHero, Head, Story, ContactList, PlanBand } from './kit.jsx'
+import { Page, PageHero, Head, Story, PlanBand } from './kit.jsx'
 import './pages.css'
 
 /*
- * About Sky Square — one page for everything: who we are, our mandate, vision,
- * mission and values, the team, joining us, and where to find us.
+ * About Sky Square — one page for everything: who we are, the house in numbers,
+ * our values (as on the home page), the team and joining us.
  * The old About links (/mission-and-values, /our-team, /join-us) open this page
  * at the right part.
  */
@@ -21,9 +23,7 @@ export default function About() {
       <PageHero image={photos.exteriorNight} title="About Sky Square" text="Where every occasion becomes memorable." />
 
       {/* overview */}
-      <Story lead="Welcome to Sky Square" text={about.overview[0]} image={photos.interiorTables} alt="Banquet tables set beneath warm lights">
-        <p>{about.overview[1]}</p>
-      </Story>
+      <Story lead="Welcome to Sky Square" text={about.overview[0]} image={photos.interiorTables} alt="Banquet tables set beneath warm lights" />
 
       {/* the house in numbers */}
       <section className="ab-facts">
@@ -31,7 +31,7 @@ export default function About() {
           {facts.map((f, i) => (
             <Reveal className="ab-fact" key={f.label} delay={i * 100}>
               <strong>
-                {f.value.toLocaleString('en-US')}
+                <CountUp value={f.value} delay={i * 100} />
                 {f.suffix}
                 {f.unit && <small> {f.unit}</small>}
               </strong>
@@ -41,45 +41,15 @@ export default function About() {
         </div>
       </section>
 
-      {/* mandate, vision, mission and values */}
-      <section className="section pg-tint" id="mission">
-        <div className="container">
-          <Reveal as="p" className="ab-mandate">
-            {about.mandate}
-          </Reveal>
-          <div className="ab-mvv">
-            <Reveal className="ab-mvv__item">
-              <h3>Our vision</h3>
-              <p>{about.vision}</p>
-            </Reveal>
-            <Reveal className="ab-mvv__item" delay={100}>
-              <h3>Our mission</h3>
-              {about.mission.map((m) => (
-                <p key={m}>{m}</p>
-              ))}
-            </Reveal>
-            <Reveal className="ab-mvv__item" delay={200}>
-              <h3>Our values</h3>
-              <p>{about.values}</p>
-            </Reveal>
-          </div>
-
-          <ol className="ab-values">
-            {principles.map((p, i) => (
-              <Reveal as="li" key={p.k} delay={i * 90}>
-                <span>{String(i + 1).padStart(2, '0')}</span>
-                <h4>{p.k}</h4>
-                <p>{p.v}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
+      {/* our values: the same four points, shown the same way as on the home page */}
+      <section id="mission" aria-label="Our values">
+        <Values />
       </section>
 
       {/* the team */}
       <section className="section" id="team">
         <div className="container">
-          <Head title={['The people behind', <>every <em>event.</em></>]} text="A team of hospitality professionals who look after every guest as one of their own." />
+          <Head title={['The people behind', <>every <em>event.</em></>]} />
           <div className="ab-team">
             {about.team.map((m, i) => (
               <Reveal className="ab-person" key={m.name} delay={(i % 4) * 90}>
@@ -110,22 +80,6 @@ export default function About() {
             <a className="btn" href={`mailto:${contact.email}?subject=${encodeURIComponent('Career at Sky Square')}`}>
               Send your CV
             </a>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* where to find us */}
-      <section className="section" id="visit">
-        <div className="container pg-split">
-          <div>
-            <Head title={['In the heart', <>of <em>Uttara.</em></>]} align="left" />
-            <ContactList />
-            <a className="link ab-dir" href={contact.directions} target="_blank" rel="noopener noreferrer">
-              Get directions
-            </a>
-          </div>
-          <Reveal variant="mask" className="ab-map">
-            <iframe title="Sky Square Convention Hall on the map" src={contact.mapEmbed} loading="lazy" />
           </Reveal>
         </div>
       </section>

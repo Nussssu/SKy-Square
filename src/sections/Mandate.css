@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
-   Mandate — a fixed photo on the right, the promise and the values
-   rising one after another on the left
+   Mandate — the promise under a square emblem, then a pinned scene
+   that walks through the values
    ───────────────────────────────────────────────────────────── */
 
 .promise {
@@ -10,44 +10,15 @@
   color: #ffffff;
 }
 
-.promise__grid {
-  --gap: clamp(40px, 6vw, 110px);
-  /* from the container's content edge out to the screen's edge */
-  --edge: calc(max(0px, (100vw - var(--max) - 2 * var(--gutter)) / 2) + var(--gutter));
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--gap);
-  align-items: start;
-}
-
-/* the left column reaches the screen's left edge and keeps one gap's width of
-   padding there, so its centred words sit with equal space on both sides:
-   between the screen's edge and the words, and between the words and the photo */
-.promise__left {
-  margin-left: calc(-1 * var(--edge));
-  padding-left: var(--gap);
-}
-
-/* ───────── Left: one block per screen ───────── */
-.promise__block {
-  min-height: 78svh;
+/* the promise fills one screen, centred */
+.promise__block--lead {
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 8svh 0;
   text-align: center;
-}
-
-.promise__block--lead {
-  min-height: 100svh;
-}
-
-/* the last value's block is sized so that, when the section ends and the photo
-   lets go, value 04 sits exactly at the photo's middle height:
-   the photo is centred between (header + 54px) and 95svh */
-.promise__block:last-child {
-  min-height: calc(105svh - var(--nav-h) - 54px);
 }
 
 /* the square emblem with the house mark */
@@ -111,85 +82,205 @@
   transform: translateX(4px);
 }
 
-/* each value */
-.promise__value {
-  width: 100%;
-  max-width: 40ch;
+/* ───────── The values: one after another, no numbering ───────── */
+.values {
+  position: relative;
+  height: 420vh; /* one screen per value, plus the pinned screen itself */
 }
 
-.promise__no {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 26px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.promise__value h3 {
-  margin: 14px 0 0;
-  font-family: var(--serif);
-  font-size: clamp(48px, 5vw, 84px);
-  font-weight: 500;
-  line-height: 1;
-}
-
-.promise__value p {
-  margin: 26px 0 0;
-  font-family: var(--serif);
-  font-size: clamp(21px, 1.7vw, 28px);
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* ───────── Right: the photo stays in place ───────── */
-/* large, reaching out to the page margin on the right, and centred in the space
-   below the header; the frame takes the photo's own shape (4:3), so the whole
-   photo shows with nothing cut off */
-.promise__right {
+.values__stage {
   position: sticky;
   top: 0;
+  height: 100vh;
   height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: calc(var(--nav-h) + 38px + 16px) 0 5svh;
-  margin-right: calc(-1 * max(0px, (100vw - var(--max) - 2 * var(--gutter)) / 2));
-}
-
-.promise__photo {
-  width: min(100%, calc((95svh - var(--nav-h) - 54px) * 1448 / 1086));
-  aspect-ratio: 1448 / 1086;
   overflow: hidden;
+  background: var(--mint); /* the light glass green of the navbar */
+  color: #173b2a;
 }
 
-.promise__photo img {
-  width: 100%;
+.values__inner {
   height: 100%;
-  object-fit: cover;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 9vw;
+  padding: calc(var(--nav-h) + 4vh) 8vw 16vh;
 }
 
-/* ───────── Small screens: photo on top, then the words ───────── */
-@media (max-width: 900px) {
-  .promise__grid {
+/* the square photo */
+.values__visual {
+  position: relative;
+  height: 58vh;
+  display: grid;
+  place-items: center;
+}
+
+.values__photo {
+  position: absolute;
+  height: 78%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: saturate(0.85);
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 1.4s var(--ease);
+}
+
+.values__photo.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.values__title {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #173b2a;
+}
+
+.values__title em {
+  font-style: italic;
+  color: var(--green);
+}
+
+.values__copy h2 {
+  margin: 22px 0;
+  font-family: var(--serif);
+  font-size: clamp(52px, 7vw, 120px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: #173b2a;
+}
+
+.values__copy .values__text {
+  max-width: 510px;
+  margin: 0;
+  font-size: clamp(15px, 1.25vw, 20px);
+  line-height: 1.75;
+  color: #3e4e45;
+}
+
+/* the tabs along the bottom, with the progress line over them */
+.values__tabs {
+  position: absolute;
+  left: 8vw;
+  right: 8vw;
+  bottom: 5vh;
+  display: flex;
+  gap: 15px;
+}
+
+.values__tab {
+  flex: 1;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(23, 59, 42, 0.25);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+  color: #173b2a;
+  opacity: 0.5;
+  transition:
+    opacity 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+
+.values__tab.is-on {
+  opacity: 1;
+  border-top-color: #173b2a;
+}
+
+.values__tab:hover {
+  opacity: 1;
+}
+
+.values__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.values__static {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .values__inner {
     grid-template-columns: 1fr;
+    align-content: center;
+    gap: 18px;
+    padding: calc(var(--nav-h) + 2vh) 7vw 15vh;
   }
-  .promise__left {
-    margin-left: 0;
-    padding-left: 0;
+  .values__visual {
+    height: 28vh;
+    order: 2;
   }
-  .promise__right {
-    position: relative;
-    order: -1;
-    height: auto;
-    margin-right: 0;
-    padding: 64px 0 0;
-  }
-  .promise__photo {
+  /* the photo spans the same width as the words, edge to edge on both sides */
+  .values__photo {
     width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
   }
-  .promise__block,
-  .promise__block--lead,
-  .promise__block:last-child {
-    min-height: 0;
-    padding: 56px 0;
+  /* phones: the section title leads, the value's heading and words follow smaller */
+  .values__title {
+    max-width: none;
+    font-size: clamp(32px, 9.4vw, 44px);
+    line-height: 1.08;
+  }
+  .values__copy h2 {
+    font-size: clamp(24px, 7vw, 32px);
+    margin: 18px 0 8px;
+  }
+  .values__copy .values__text {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .values__tabs {
+    left: 7vw;
+    right: 7vw;
+    gap: 8px;
+  }
+  .values__tab {
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .values {
+    height: auto;
+  }
+  .values__stage {
+    display: none;
+  }
+  .values__static {
+    display: block;
+    padding: 7vw;
+    background: var(--mint); /* the light glass green of the navbar */
+    color: #173b2a;
+  }
+  .values__static article {
+    padding: 30px 0;
+    border-bottom: 1px solid rgba(23, 59, 42, 0.25);
+  }
+  .values__static h2 {
+    margin: 12px 0;
+    font: 400 40px var(--serif);
+  }
+  .values__static p {
+    line-height: 1.6;
   }
 }

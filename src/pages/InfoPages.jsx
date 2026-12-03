@@ -21,7 +21,7 @@ export function Rates() {
       <section className="section">
         <div className="container">
           <Head
-            title={['Hall', <em key="r">rent</em>]}
+            title={[<>Hall <em>rent</em></>]}
             text="Rates depend on the hall, the date and what your event needs, so we share them for your date. Send an enquiry or call us and we will come back quickly."
           />
           <div className="rt-grid">
@@ -115,7 +115,7 @@ export function News() {
           </Reveal>
 
           <div className="nw-follow">
-            <Head title={['More news', <em key="n">soon</em>]} text="Follow us for announcements, event highlights and press." />
+            <Head title={[<>More news <em>soon</em></>]} text="Follow us for announcements, event highlights and press." />
             <SocialRow />
           </div>
         </div>
@@ -133,7 +133,7 @@ export function Faq() {
       <PageHero image={photos.heroSkyline} title="FAQ" text="Quick answers before you plan." small />
       <section className="section">
         <div className="container fq-wrap">
-          <Head title={['Good to', <em key="k">know</em>]} />
+          <Head title={[<>Good to <em>know</em></>]} />
           <ul className="fq-list">
             {faqs.map((f, i) => (
               <li key={f.q} className={open === i ? 'is-open' : ''}>

@@ -208,7 +208,12 @@
 /* pointed at: the white version; the photo stays put, only its top and bottom are cut away */
 .card__link:hover,
 .card__link:focus-visible {
-  color: var(--ink);
+  color: var(--green); /* the logo green, as "All occasions" */
+}
+
+.card__link:hover .card__text,
+.card__link:focus-visible .card__text {
+  color: var(--green);
 }
 
 .card__link:hover .card__media,

@@ -1,37 +1,106 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Logo from './Logo.jsx'
-import { Arrow, Social } from './Icons.jsx'
-import { contact, grandOpening, socials } from '../data/site.js'
-import img from '../assets/images.js'
+import { Arrow } from './Icons.jsx'
 import './Navbar.css'
 
 /*
- * Header — no bar of links: the name at the top left and a Menu button on the
- * right. The button opens a full-screen menu: the places on the right, centred,
- * and a square photo on the left that changes with the place pointed at.
+ * Header: the name on the left, the menu links in the bar, and a
+ * "Reserve a date" button on the right.
  */
 
-const PLACES = [
-  { label: 'Our Halls', href: '/venues', photo: img.hallPlatinum },
-  { label: 'Weddings & Holud', href: '/events/wedding', photo: img.weddingCouple },
-  { label: 'Fairs & Exhibitions', href: '/events/fair-exhibitions', photo: img.expo },
-  { label: 'Catering & Restaurant', href: '/catering', photo: img.catering },
-  { label: 'Photo Gallery', href: '/photo-gallery', photo: img.banquetLights },
-  { label: 'About Us', href: '/overview', photo: img.entrance },
-  { label: 'Rates & Offers', href: '/rate-and-fees', photo: img.hallPremium },
-  { label: 'Contact', href: '/get-in-touch', photo: img.exteriorNight },
+const LINKS = [
+  { label: 'Our Halls', href: '/venues' },
+  { label: 'About Us', href: '/overview' },
+  { label: 'Gallery', href: '/photo-gallery' },
+  { label: 'Contact', href: '/get-in-touch' },
 ]
-
-function daysUntil(date) {
-  return Math.ceil((date.getTime() - Date.now()) / 86400000)
-}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [menu, setMenu] = useState(false)
-  const [active, setActive] = useState(0) // which place's photo fills the arch
-  const buttonRef = useRef(null)
-  const days = daysUntil(grandOpening)
+  const [open, setOpen] = useState(false) // the links on small screens
+  const [onImage, setOnImage] = useState(false) // over a full-screen photo: no glass, just the words
+  const [onMint, setOnMint] = useState(false) // over a section the same green as the glass: white bar
+
+  // full-screen photos mark themselves with data-nav-image="1"; the navbar
+  // checks whether one lies under it as the page scrolls or the photos change.
+  // If any words of that section sit behind the bar, it stays green glass
+  // instead, so the words can still be read.
+  useEffect(() => {
+    let raf = 0
+    const TEXT = 'h1, h2, h3, h4, p, li, blockquote, dt, dd, a, button, em'
+    const shown = (t) =>
+      typeof t.checkVisibility === 'function'
+        ? t.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+        : true
+    // the photo sections also move and fade their words without the page
+    // scrolling (the hero's glide, the halls' details), so watch them too
+    const watched = new Set()
+    const regions = new MutationObserver(() => queue())
+    const attach = () =>
+      document.querySelectorAll('[data-nav-image]').forEach((el) => {
+        if (watched.has(el)) return
+        watched.add(el)
+        regions.observe(el, { subtree: true, attributes: true, attributeFilter: ['style', 'class'] })
+      })
+    const check = () => {
+      raf = 0
+      attach()
+      const barEl = document.querySelector('.nav__bar')
+      const bar = barEl ? barEl.getBoundingClientRect() : { top: 0, bottom: 84 }
+      const mid = (bar.top + bar.bottom) / 2
+      const region = [...document.querySelectorAll('[data-nav-image="1"]')].find((el) => {
+        const r = el.getBoundingClientRect()
+        return r.top <= mid && r.bottom >= mid && r.height > 0
+      })
+      let over = !!region
+      if (region) {
+        const rr = region.getBoundingClientRect()
+        for (const t of region.querySelectorAll(TEXT)) {
+          const r = t.getBoundingClientRect()
+          // inside the section's own bounds, overlapping the bar, and visible
+          const top = Math.max(r.top, rr.top)
+          const bottom = Math.min(r.bottom, rr.bottom)
+          if (r.width > 0 && top < bar.bottom && bottom > bar.top && shown(t)) {
+            over = false
+            break
+          }
+        }
+      }
+      setOnImage(over)
+
+      // a section in the same light glass green as the bar: the bar turns
+      // white so the two don't run together (the words stay green)
+      let mint = false
+      if (!over) {
+        const behind = document
+          .elementsFromPoint(window.innerWidth / 2, mid)
+          .filter((el) => !el.closest('.nav'))
+        for (const el of behind) {
+          const bg = getComputedStyle(el).backgroundColor
+          if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) {
+            mint = bg === 'rgb(230, 242, 235)' && el.getBoundingClientRect().width >= window.innerWidth * 0.5
+            break
+          }
+        }
+      }
+      setOnMint(mint)
+    }
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(check)
+    }
+    check()
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    const watch = new MutationObserver(queue)
+    watch.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-nav-image'] })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+      watch.disconnect()
+      regions.disconnect()
+    }
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -41,111 +110,51 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = menu ? 'hidden' : ''
-    const onKey = (e) => {
-      if (e.key === 'Escape' && menu) {
-        setMenu(false)
-        if (buttonRef.current) buttonRef.current.focus()
-      }
-    }
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [menu])
-
-  const close = () => setMenu(false)
-  const tab = menu ? 0 : -1
+  }, [])
 
   return (
     <>
-      <header className={`nav ${scrolled && !menu ? 'nav--scrolled' : ''} ${menu ? 'nav--menu' : ''}`}>
-        {days > 0 && (
-          <div className="nav__notice">
-            <div className="container nav__notice-inner">
-              <span className="nav__notice-dot" aria-hidden="true" />
-              <span>
-                Grand opening · <strong>16 December 2026</strong>
-                <span className="nav__notice-count"> · {days} {days === 1 ? 'day' : 'days'} to go</span>
-              </span>
-              <a href="/event-inquiries" className="nav__notice-link">
-                Reserve a date <Arrow width={14} height={14} />
-              </a>
-            </div>
-          </div>
-        )}
-
-        <div className="nav__bar">
-          <div className="nav__brand">
-            <Logo tone="light" />
-          </div>
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${open ? 'nav--open' : ''} ${onImage && !open ? 'nav--clear' : ''} ${onMint && !onImage ? 'nav--onmint' : ''}`}>
+      <div className="nav__bar">
+        <div className="nav__brand">
+          <Logo tone="light" />
         </div>
-      </header>
 
-      {/* the Menu button, always at hand on the right */}
-      <button
-        ref={buttonRef}
-        className={`menu-btn ${scrolled && !menu ? 'is-raised' : ''} ${days > 0 ? 'has-notice' : ''} ${
-          menu ? 'is-open' : ''
-        }`}
-        aria-label={menu ? 'Close menu' : 'Open menu'}
-        aria-expanded={menu}
-        aria-controls="site-menu"
-        onClick={() => setMenu(!menu)}
-      >
-        <span className="menu-btn__label">{menu ? 'Close' : 'Menu'}</span>
-        <span className="menu-btn__icon" aria-hidden="true">
-          <span />
-          <span />
-        </span>
-      </button>
+        <nav className="nav__links" id="nav-links" aria-label="Main">
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
 
-      {/* the full-screen menu */}
-      <div id="site-menu" className={`drawer menu ${menu ? 'is-open' : ''}`} aria-hidden={!menu}>
-        <div className="menu__inner">
-          <div className="menu__side" aria-hidden="true">
-            <div className="menu__arch">
-              {PLACES.map((p, i) => (
-                <img key={p.href} src={p.photo} alt="" className={active === i ? 'is-active' : ''} loading="lazy" />
-              ))}
-            </div>
-          </div>
-
-          <div className="menu__rule" aria-hidden="true" />
-
-          <nav className="menu__main" aria-label="Menu">
-            <ul className="menu__list">
-              {PLACES.map((p, i) => (
-                <li key={p.href} style={{ '--i': i }}>
-                  <a
-                    href={p.href}
-                    tabIndex={tab}
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onClick={close}
-                  >
-                    {p.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <div className="menu__contact" style={{ '--i': PLACES.length }}>
-              <p>
-                T: <a href={`tel:${contact.phone}`} tabIndex={tab}>{contact.phoneDisplay}</a>
-              </p>
-              <p>
-                E: <a href={`mailto:${contact.email}`} tabIndex={tab}>{contact.email}</a>
-              </p>
-              <div className="menu__social">
-                {socials.map((s) => (
-                  <a key={s.name} href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} tabIndex={tab}>
-                    <Social name={s.icon} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </nav>
+        <div className="nav__actions">
+          <a href="/event-inquiries" className="btn nav-cta">
+            Reserve a date <Arrow width={16} height={16} />
+          </a>
+          <button
+            type="button"
+            className="nav__toggle"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="nav-links"
+            onClick={() => setOpen(!open)}
+          >
+            <span />
+            <span />
+          </button>
         </div>
       </div>
+    </header>
+
+    {/* on phones, "Reserve a date" is a tab fixed to the right edge of the screen */}
+    <a href="/event-inquiries" className="side-cta">
+      <span>Reserve a date</span>
+      <Arrow width={14} height={14} />
+    </a>
     </>
   )
 }

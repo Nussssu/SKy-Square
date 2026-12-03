@@ -47,7 +47,7 @@ export function PageHero({ image, title, text, small = false }) {
   }, [])
 
   return (
-    <section className={`pg-hero ${small ? 'pg-hero--small' : ''} ${ready ? 'is-ready' : ''}`}>
+    <section className={`pg-hero ${small ? 'pg-hero--small' : ''} ${ready ? 'is-ready' : ''}`} data-nav-image="1">
       <div className="pg-hero__media">
         <img src={image} alt="" fetchpriority="high" />
       </div>

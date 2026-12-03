@@ -119,7 +119,7 @@ export const occasions = [
   { title: 'Holud Nights', note: 'Colour, music and marigolds', image: img.holud, href: '/events/wedding' },
   { title: 'Corporate & AGM', note: 'Conferences, seminars, launches', image: img.corporate, href: '/venues' },
   { title: 'Fairs & Exhibitions', note: 'Layout, stalls and logistics', image: img.expo, href: '/events/fair-exhibitions' },
-  { title: 'Birthdays & Celebrations', note: 'Intimate or grand', image: birthdayRooftop, href: '/venues' },
+  { title: 'Birthday Celebrations', note: 'Intimate or grand', image: birthdayRooftop, href: '/venues' },
 ]
 
 export const principles = [

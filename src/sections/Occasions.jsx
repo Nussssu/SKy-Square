@@ -118,18 +118,19 @@ export default function Occasions() {
     let raf = 0
     let shift = 0
 
-    // the band is as tall as one screen plus the row's sideways travel, and its
-    // white stage stays pinned while the row crosses it
+    // the band is as tall as one screen plus the row's sideways travel plus a
+    // pause, and its white stage stays pinned while the row crosses it; once the
+    // last card is in, the row rests for a while before the page moves on
+    let hold = 0
     const measure = () => {
       shift = Math.max(0, row.scrollWidth - band.clientWidth)
-      band.style.height = `${window.innerHeight + shift}px`
+      hold = Math.round(window.innerHeight * 0.6)
+      band.style.height = `${window.innerHeight + shift + hold}px`
     }
     const render = () => {
       raf = 0
       const r = band.getBoundingClientRect()
-      const vh = window.innerHeight
-      const span = r.height - vh
-      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0
+      const p = shift > 0 ? Math.min(1, Math.max(0, -r.top / shift)) : 0
       row.style.transform = `translate3d(${(-shift * p).toFixed(1)}px, 0, 0)`
     }
     const onScroll = () => {

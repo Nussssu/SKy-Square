@@ -13,10 +13,7 @@ export default function Venues() {
 
       <section className="section">
         <div className="container">
-          <Head
-            title={['Two grand halls,', <><em>endless</em> celebrations.</>]}
-            text="Fully air-conditioned, beautifully lit and flexible enough for a wedding on Friday and a product launch on Monday."
-          />
+          <Head title={['Two grand halls,', <><em>endless</em> celebrations.</>]} />
           <div className="vn-compare">
             {halls.map((h, i) => (
               <Reveal as="article" className="vn-hall" key={h.id} delay={i * 120}>
@@ -43,7 +40,7 @@ export default function Venues() {
 
       <section className="section ab-soft">
         <div className="container">
-          <Head title={['Comes with', <><em>every</em> hall.</>]} />
+          <Head title={[<>Comes with <em>every</em> hall.</>]} />
           <Cards
             cols={4}
             items={[

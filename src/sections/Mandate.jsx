@@ -1,63 +1,162 @@
-import Reveal from '../components/Reveal.jsx'
-import { Arrow } from '../components/Icons.jsx'
-import { principles } from '../data/site.js'
+import { useEffect, useRef } from 'react'
 import img from '../assets/images.js'
 import './Mandate.css'
 
 /*
- * Mandate — two columns, like the reference: on the right one photograph that
- * stays in place; on the left our promise under a square emblem, then the values
- * rise up one after another as the page scrolls past the photo.
+ * Mandate — a pinned scene that walks through the four values, one after
+ * another, as the page scrolls: a square photo in a fine frame on the left,
+ * the section title and the value's words on the right, and a row of tabs
+ * along the bottom. No numbering.
  */
+
+const VALUES = [
+  {
+    tab: 'Client first',
+    title: 'Client first.',
+    text: 'Everything we are is because of our guests. Every plan, every menu and every detail is shaped around how you want your day to feel, and every effort goes into serving you best.',
+    photo: img.entrance,
+  },
+  {
+    tab: 'Excellence',
+    title: 'Excellence in every detail.',
+    text: 'From the smallest touch to the grandest arrangement, we strive for excellence in every detail.',
+    photo: img.heroCeiling,
+  },
+  {
+    tab: 'Hospitality',
+    title: 'Warm hospitality.',
+    text: 'We create a welcoming environment where every guest feels valued, comfortable, and genuinely cared for.',
+    photo: img.restaurant,
+  },
+  {
+    tab: 'Memories',
+    title: 'Memorable experiences.',
+    text: 'We turn meaningful occasions into lasting memories, bringing people together in extraordinary ways.',
+    photo: img.weddingDecor,
+  },
+]
+
+const clamp = (x) => Math.min(1, Math.max(0, x))
+
+export function Values() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const j = ref.current
+    const stage = j.querySelector('.values__stage')
+    const copy = j.querySelector('.values__copy')
+    const h2 = copy.querySelector('h2')
+    const p = copy.querySelector('.values__text')
+    const photos = [...j.querySelectorAll('.values__photo')]
+    const tabs = [...j.querySelectorAll('.values__tab')]
+    const bar = j.querySelector('.values__bar')
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let active = -1
+    let pending = false
+
+    const progress = () => clamp(-j.getBoundingClientRect().top / Math.max(1, j.offsetHeight - stage.offsetHeight))
+
+    function render() {
+      pending = false
+      const pr = progress()
+      const step = Math.min(VALUES.length - 1, Math.floor(pr * VALUES.length))
+      bar.style.transform = `scaleX(${pr.toFixed(4)})`
+      if (step === active) return
+      const first = active === -1
+      active = step
+      h2.textContent = VALUES[step].title
+      p.textContent = VALUES[step].text
+      photos.forEach((ph, i) => ph.classList.toggle('is-on', i === step))
+      tabs.forEach((t, i) => {
+        t.classList.toggle('is-on', i === step)
+        t.setAttribute('aria-current', i === step ? 'step' : 'false')
+      })
+      // the words rise in each time the value changes
+      if (!first && !reduce && copy.animate) {
+        copy.animate(
+          [
+            { opacity: 0, transform: 'translateY(22px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        )
+      }
+    }
+
+    // a tab scrolls the page to the middle of its value
+    const onTab = (e) => {
+      const i = tabs.indexOf(e.currentTarget)
+      const span = j.offsetHeight - stage.offsetHeight
+      const top = j.getBoundingClientRect().top + window.scrollY + span * ((i + 0.5) / VALUES.length)
+      window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
+    }
+
+    const update = () => {
+      if (!pending) {
+        pending = true
+        requestAnimationFrame(render)
+      }
+    }
+    tabs.forEach((t) => t.addEventListener('click', onTab))
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    render()
+    return () => {
+      tabs.forEach((t) => t.removeEventListener('click', onTab))
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  return (
+    <div className="values" ref={ref} aria-label="Our values">
+      <div className="values__stage">
+        <div className="values__inner">
+          <div className="values__visual" aria-hidden="true">
+            {VALUES.map((v, i) => (
+              <img key={v.tab} className={`values__photo ${i === 0 ? 'is-on' : ''}`} src={v.photo} alt="" loading="lazy" />
+            ))}
+          </div>
+
+          <div className="values__copy" aria-live="polite">
+            <p className="values__title">
+              The promise behind <em>every celebration.</em>
+            </p>
+            <h2>{VALUES[0].title}</h2>
+            <p className="values__text">{VALUES[0].text}</p>
+          </div>
+        </div>
+
+        <nav className="values__tabs" aria-label="Our values">
+          {VALUES.map((v, i) => (
+            <button type="button" key={v.tab} className={`values__tab ${i === 0 ? 'is-on' : ''}`}>
+              {v.tab}
+            </button>
+          ))}
+          <span className="values__bar" aria-hidden="true" />
+        </nav>
+      </div>
+
+      {/* for people who prefer less motion: the values, simply listed */}
+      <div className="values__static">
+        <p className="values__title">
+          The promise behind <em>every celebration.</em>
+        </p>
+        {VALUES.map((v) => (
+          <article key={v.tab}>
+            <h2>{v.title}</h2>
+            <p>{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Mandate() {
   return (
-    <section className="section promise" id="promise" aria-label="Our mandate">
-      <div className="container promise__grid">
-        <div className="promise__left">
-          {/* the promise, set like a house emblem */}
-          <div className="promise__block promise__block--lead">
-            <Reveal className="promise__emblem">
-              <svg viewBox="0 0 200 200" aria-hidden="true">
-                <rect x="2" y="2" width="196" height="196" />
-              </svg>
-              <img src={img.logoMark} alt="" />
-            </Reveal>
-
-            <Reveal as="h2" className="promise__quote" delay={120}>
-              To deliver memorable events and warm, professional hospitality to every guest.
-            </Reveal>
-
-            <Reveal delay={320}>
-              <a href="/mission-and-values" className="promise__link">
-                Mission &amp; values <Arrow width={15} height={15} />
-              </a>
-            </Reveal>
-          </div>
-
-          {/* the values, one after another */}
-          {principles.map((p, i) => (
-            <div className="promise__block" key={p.k}>
-              <Reveal className="promise__value">
-                <span className="promise__no">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{p.k}</h3>
-                <p>{p.v}</p>
-              </Reveal>
-            </div>
-          ))}
-        </div>
-
-        {/* the photo that stays in place */}
-        <div className="promise__right">
-          <div className="promise__photo">
-            <img
-              src={img.interiorTables}
-              alt="Banquet tables laid with flowers under warm ceiling lights, ready for guests"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </div>
+    <section className="promise" id="promise" aria-label="Our values">
+      <Values />
     </section>
   )
 }

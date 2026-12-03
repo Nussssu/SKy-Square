@@ -132,3 +132,20 @@
     row-gap: 40px;
   }
 }
+
+/* phones: the footer is taller than the screen, so it is not pinned underneath
+   the page (its top would stay hidden); it simply follows the page */
+@media (max-width: 700px) {
+  .footer {
+    position: relative;
+    bottom: auto;
+  }
+  /* no "Back to top" on phones; the copyright line sits centred */
+  .footer__top-link {
+    display: none;
+  }
+  .footer__bottom {
+    justify-content: center;
+    text-align: center;
+  }
+}

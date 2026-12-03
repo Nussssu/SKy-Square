@@ -17,6 +17,12 @@
   margin-top: 0;
 }
 
+/* the "View the full gallery" link sits at the far right, just above the photos */
+.gallery__head > :last-child {
+  align-self: flex-end;
+  margin-bottom: -32px;
+}
+
 .gallery__rows {
   display: flex;
   flex-direction: column;
@@ -26,27 +32,22 @@
 .marquee {
   display: flex;
   overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y; /* a sideways drag moves the row; the page still scrolls up and down */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
+.marquee.is-dragging {
+  cursor: grabbing;
+}
+
+/* moved by useMarquee: glides on its own, pauses under the mouse, can be dragged */
 .marquee__track {
   display: flex;
   gap: 16px;
   padding-right: 16px;
-  animation: marquee 70s linear infinite;
   will-change: transform;
-}
-
-.marquee--reverse .marquee__track {
-  animation-direction: reverse;
-  animation-duration: 80s;
-}
-
-.gallery__rows:hover .marquee__track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
 }
 
 .marquee__item {

@@ -148,6 +148,53 @@
   border-bottom-color: var(--green);
 }
 
+/* the dropdown's options: dark green instead of the browser's blue, where the
+   browser lets a site style its dropdowns (Chrome / Edge 135+); elsewhere the
+   browser's own dropdown is kept */
+@supports (appearance: base-select) {
+  .enquiry__field select,
+  .enquiry__field select::picker(select) {
+    appearance: base-select;
+  }
+
+  .enquiry__field select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .enquiry__field select::picker-icon {
+    color: var(--green);
+  }
+
+  .enquiry__field select::picker(select) {
+    padding: 6px 0;
+    border: 1px solid rgba(0, 107, 49, 0.25);
+    border-radius: 0;
+    background: #ffffff;
+    box-shadow: 0 16px 36px -18px rgba(7, 28, 17, 0.4);
+  }
+
+  .enquiry__field option {
+    padding: 10px 16px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .enquiry__field option::checkmark {
+    display: none;
+  }
+
+  .enquiry__field option:hover,
+  .enquiry__field option:focus-visible,
+  .enquiry__field option:checked {
+    background: var(--green-900);
+    color: #ffffff;
+    outline: none;
+  }
+}
+
 .enquiry__send {
   margin-top: 32px;
 }

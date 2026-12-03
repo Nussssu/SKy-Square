@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/global.css'
 import App from './App.jsx'
+import Preloader from './components/Preloader.jsx'
 import About from './pages/About.jsx'
 import Hall from './pages/Hall.jsx'
 import Venues from './pages/Venues.jsx'
@@ -42,6 +43,7 @@ const Page = ROUTES[path] || NotFound
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <Preloader />
     <Page />
   </StrictMode>,
 )

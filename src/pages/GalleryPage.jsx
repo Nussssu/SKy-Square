@@ -30,7 +30,7 @@ export default function GalleryPage() {
 
       <section className="section">
         <div className="container">
-          <Head title={['Moments at', <em key="s">Sky Square</em>]} />
+          <Head title={[<>Moments at <em>Sky Square</em></>]} />
 
           <div className="gl-tabs" role="tablist" aria-label="Choose an occasion">
             {galleryGroups.map((g) => (

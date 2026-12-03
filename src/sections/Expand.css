@@ -4,7 +4,7 @@
 
 /* no space on top: the band follows straight on from the last hall's full-screen photo */
 .expand {
-  padding: 0 0 clamp(64px, 10svh, 120px);
+  padding: 0; /* the next section's own top space is the standard gap */
   background: var(--paper);
 }
 
@@ -66,13 +66,14 @@
   margin-top: clamp(32px, 6svh, 64px);
   height: 64px;
   padding: 0 28px;
-  background: var(--green);
-  color: #ffffff;
+  background: var(--mint);
+  color: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--green);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: background-color 0.4s var(--ease);
+  transition: background-color 0.35s var(--ease);
 }
 
 .expand__btn svg {
@@ -80,7 +81,7 @@
 }
 
 .expand__btn:hover {
-  background: var(--green-800);
+  background: #ffffff;
 }
 
 .expand__btn:hover svg {

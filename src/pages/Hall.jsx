@@ -19,7 +19,7 @@ export default function Hall({ id }) {
       <section className="section hl-details">
         <div className="container pg-split">
           <div>
-            <Head title={['The', <em key="d">details</em>]} align="left" />
+            <Head title={[<>The <em>details</em></>]} align="left" />
             <Specs rows={[...hall.specs, ['Hall rent', more.rent]]} />
             <ul className="hl-uses">
               {more.uses.map((u) => (

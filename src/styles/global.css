@@ -5,6 +5,9 @@
   --green-800: #0f3d24;
   --green-900: #0a2a1a;
   --green-950: #071c11;
+  /* light mint: the soft green used on the strip, the Menu button, the menu and the hero */
+  --mint: #e6f2eb;
+  --mint-2: #d4e8dc;
 
   /* accents: logo green on white, pure white on green */
   --brass: #006b31;
@@ -153,17 +156,19 @@ p {
   max-width: 46ch;
 }
 
-/* ───────── Buttons & links ───────── */
+/* ───────── Buttons & links ─────────
+   every button on the site: light mint inside a logo-green border, with
+   logo-green text; on hover the mint inside turns white */
 .btn {
-  --bg: var(--green);
-  --fg: var(--ivory);
+  --bg: var(--mint);
+  --fg: var(--green);
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   height: 52px;
   padding: 0 26px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--bg);
   color: var(--fg);
   font-size: 13px;
@@ -172,7 +177,14 @@ p {
   text-transform: uppercase;
   overflow: hidden;
   isolation: isolate;
-  transition: color 0.5s var(--ease);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+  transition:
+    color 0.5s var(--ease),
+    background-color 0.35s var(--ease);
+}
+
+.btn:hover {
+  --bg: #ffffff;
 }
 
 .btn::before {
@@ -180,7 +192,8 @@ p {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--green-900);
+  display: none; /* no fill sliding in: the hover is the stroke */
+  background: var(--green-800);
   transform: translateY(101%);
   border-radius: inherit;
   transition: transform 0.55s var(--ease);
@@ -198,31 +211,11 @@ p {
   transform: translateX(4px);
 }
 
-.btn--brass {
-  --bg: #ffffff;
-  --fg: var(--green-900);
-}
-
-.btn--brass::before {
-  background: var(--green);
-}
-
-.btn--brass:hover {
-  color: #ffffff;
-}
-
+/* every button uses the same mint */
+.btn--brass,
 .btn--ghost {
-  --bg: transparent;
-  --fg: currentColor;
-  box-shadow: inset 0 0 0 1px currentColor;
-}
-
-.btn--ghost::before {
-  background: var(--ivory);
-}
-
-.btn--ghost:hover {
-  color: var(--green-900);
+  --bg: var(--mint);
+  --fg: var(--green);
 }
 
 .link {

@@ -18,10 +18,7 @@ export default function Catering() {
 
       <section className="section ab-soft">
         <div className="container">
-          <Head
-            title={['Menus for', <><em>every</em> occasion.</>]}
-            text="Ask us for the full menus and we will shape them around your guests and your budget."
-          />
+          <Head title={['Menus for', <><em>every</em> occasion.</>]} />
           <Cards
             items={[
               { title: 'Wedding menu', text: 'For weddings and receptions, large or small.', image: photos.banquetLights, href: '/event-inquiries' },
@@ -42,7 +39,7 @@ export default function Catering() {
       <section className="section">
         <div className="container ct-call">
           <Head
-            title={['Catering', <em key="e">enquiries</em>]}
+            title={[<>Catering <em>enquiries</em></>]}
             text={`Call ${contact.phoneDisplay} or email ${contact.email}, or send us your event details.`}
           />
           <a className="btn" href="/event-inquiries">

@@ -24,10 +24,10 @@ export const about = {
   ],
   values: 'Everything we do is client-centric and built on trust. We work with our guests as one team, because when we win, we win together.',
   team: [
-    { name: 'Muieed Ashik Chisty', role: 'Proprietor', photo: 'https://skysquareconventionhall.com/storage/team/U96tj6tXr2scztiFDs2jYPZCwkfacDjonsr0bDjM.png' },
-    { name: 'Md. Mujibur Rahman Choudhury', role: 'Managing Director', photo: 'https://skysquareconventionhall.com/storage/team/f9fw3CSDCGk3EyikMlZQrNzIhfrqinm9KIgPPbC3.jpg' },
+    { name: 'Muieed Ashik Chisty', role: 'Proprietor', photo: 'https://skysquareconventionhall.com/storage/team/16E1RjhyEOzpjxhLw19H6adI8fRIu2AeaZDFslMp.jpg' },
+    { name: 'Md. Mujibur Rahman Choudhury', role: 'Managing Director', photo: 'https://skysquareconventionhall.com/storage/team/sZYZ0nxxQaJX0obh4HnMPLrXcqejByFyuQxYNGF4.jpg' },
     { name: 'Shahnawaz Md. Abdun Nur Khan', role: 'Director', photo: 'https://skysquareconventionhall.com/storage/team/W1gce4nyZphozf2ETJxDQTajQO7RV8XCEFxrAd27.jpg' },
-    { name: 'Faisal Ahmed', role: 'General Manager', photo: 'https://skysquareconventionhall.com/storage/team/cNCC5MybIcFxzfItuZVxFgMXSDDzMYhKLXX5kOn0.png' },
+    { name: 'Faisal Ahmed', role: 'General Manager', photo: 'https://skysquareconventionhall.com/storage/team/PvbmWjeQmUu3ytTYLY22NFlmbyObvTLJcWXHlpFW.png' },
     { name: 'Abdullah Bari', role: 'Assistant General Manager', photo: 'https://skysquareconventionhall.com/storage/team/WaRIf1JshtMvLmnp29qfrAnvqx5vSHto9s2WSODy.jpg' },
     { name: 'Md. Shahjahan', role: 'Executive Chef', photo: 'https://skysquareconventionhall.com/storage/team/tpZjtObArBvHCPHr5yNV4edcjlPpkeMW4JQ14Lgx.jpg' },
     { name: 'Md Nurnobi', role: 'Manager, F&B Operation', photo: 'https://skysquareconventionhall.com/storage/team/MYp4XNMheJl89D1VO0uEuf8EHWnKNSCRF7VhrwhO.jpg' },

@@ -10,23 +10,22 @@ import './Halls.css'
  * Each scene starts on white with the hall's name in very large letters, its photo
  * showing through them. The letters give way to the photo in a centred frame with
  * one line beneath it; the photo then grows to fill the screen, and the hall's
- * details rise over it from below the screen and leave at the top. Then the page
- * scrolls on to the next hall, which does exactly the same.
+ * details reveal themselves over it, line by line, fixed in the middle of the
+ * photo. Then the page scrolls on to the next hall, which does exactly the same.
  *
  * Driven straight from the (already smoothed) page scroll; each frame only touches
- * transform, clip-path and opacity, and sizes are measured once and on resize.
+ * transform and opacity (the details' reveal is a CSS transition).
  */
 
 const SHARED = ['Fully air-conditioned', 'CCTV 24/7', 'Parking for 100+ cars']
 
 // scroll lengths within one scene, in screen heights
-const SEG = { hold: 0.35, frame: 0.7, zoom: 0.9, detail: 1.8, end: 0.15 }
+const SEG = { hold: 0.35, frame: 0.7, zoom: 0.9, detail: 1.2, end: 0.15 }
 const TOTAL = SEG.hold + SEG.frame + SEG.zoom + SEG.detail + SEG.end
 
 const REVEAL_SCALE = 7 // how far the letters grow while the photo opens up
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v))
-const lerp = (a, b, t) => a + (b - a) * t
 const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10) // smootherstep
 
 function HallScene({ hall }) {
@@ -47,19 +46,12 @@ function HallScene({ hall }) {
     const capLight = capLightRef.current
     const detail = detailRef.current
     let raf = 0
-    let H = 0
-    let dh = 0 // details height
-
-    const measure = () => {
-      H = stage.offsetHeight
-      dh = detail.offsetHeight
-    }
 
     const render = () => {
       raf = 0
       const s = Math.min(TOTAL, Math.max(0, -el.getBoundingClientRect().top) / window.innerHeight)
       const a = smooth(clamp01((s - SEG.hold) / (SEG.frame + SEG.zoom))) // letters open up the photo
-      const d = clamp01((s - SEG.hold - SEG.frame - SEG.zoom) / SEG.detail) // details travel
+      const d = clamp01((s - SEG.hold - SEG.frame - SEG.zoom) / SEG.detail) // details on show
 
       // the photo never moves: the white sheet with the letters cut out of it grows
       // out from the letters and melts away, so each part of the photo opens up from
@@ -67,26 +59,23 @@ function HallScene({ hall }) {
       mask.style.transform = `scale(${Math.pow(REVEAL_SCALE, a).toFixed(4)})`
       mask.style.opacity = (1 - clamp01((a - 0.4) / 0.5)).toFixed(3)
       mask.style.visibility = a >= 0.999 ? 'hidden' : 'visible'
+      // the navbar goes clear once the photo fills the screen (glass over the white letters)
+      const onImage = a > 0.55 ? '1' : '0'
+      if (stage.dataset.navImage !== onImage) stage.dataset.navImage = onImage
 
       // the line at the bottom arrives once the photo is open
       capLight.style.opacity = (clamp01((a - 0.6) / 0.4) * (1 - clamp01(d * 6))).toFixed(3)
 
-      // the details rise from below the screen and leave at the top
+      // the details stay fixed over the photo and reveal themselves line by line
       shade.style.opacity = (0.68 * clamp01(d * 5)).toFixed(3)
-      const moving = d > 0 && d < 1
-      detail.style.visibility = moving ? 'visible' : 'hidden'
-      if (moving) detail.style.transform = `translate3d(0, ${lerp(H, -dh, d).toFixed(1)}px, 0)`
+      detail.classList.toggle('is-in', d > 0.04)
     }
 
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(render)
     }
-    const onResize = () => {
-      measure()
-      onScroll()
-    }
+    const onResize = onScroll
 
-    measure()
     render()
     if (!image.complete) image.addEventListener('load', onResize, { once: true })
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -119,25 +108,28 @@ function HallScene({ hall }) {
         </div>
 
         <div className="hall-scene__detail" ref={detailRef}>
-          <p className="hall-scene__index">{hall.index}</p>
-          <h3 className="hall-scene__name">
-            {hall.name} <em>{hall.sub}</em>
+          <h3 className="hall-scene__name" style={{ '--i': 0 }}>
+            <span>
+              {hall.name} <em>{hall.sub}</em>
+            </span>
           </h3>
-          <p className="hall-scene__text">{hall.text}</p>
+          <p className="hall-scene__text" style={{ '--i': 1 }}>
+            {hall.text}
+          </p>
           <dl className="hall-scene__specs">
-            {hall.specs.map(([k, v]) => (
-              <div key={k}>
+            {hall.specs.map(([k, v], i) => (
+              <div key={k} style={{ '--i': 2 + i }}>
                 <dt>{k}</dt>
                 <dd>{v}</dd>
               </div>
             ))}
           </dl>
-          <ul className="hall-scene__shared">
+          <ul className="hall-scene__shared" style={{ '--i': 2 + hall.specs.length }}>
             {SHARED.map((x) => (
               <li key={x}>{x}</li>
             ))}
           </ul>
-          <a href={hall.href} className="hall-scene__link">
+          <a href={hall.href} className="hall-scene__link" style={{ '--i': 3 + hall.specs.length }}>
             Discover {hall.name} <Arrow width={16} height={16} />
           </a>
         </div>
