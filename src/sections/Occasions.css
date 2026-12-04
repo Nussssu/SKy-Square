@@ -297,3 +297,53 @@
 .card__link:focus-visible::after {
   transform: scaleY(1);
 }
+
+/* the slider's arrows and dots are for phones only */
+.band__arrows,
+.band__dots {
+  display: none;
+}
+
+/* phones: no pinned stage and no hover; the cards are a slider, one card at a
+   time, with arrows above and dots centred below */
+@media (max-width: 700px) {
+  .band__inner {
+    position: relative;
+    height: auto;
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+  .band__arrows {
+    display: flex;
+  }
+  .band__dots {
+    display: flex;
+    margin-top: 8px;
+  }
+  .band__row {
+    transition: transform 0.6s var(--ease);
+  }
+  .card {
+    flex-basis: calc(100vw - 40px);
+  }
+
+  /* no hover look: the card stays as it is at rest */
+  .card__link:hover,
+  .card__link:focus-visible {
+    color: #ffffff;
+  }
+  .card__link:hover .card__text,
+  .card__link:focus-visible .card__text {
+    opacity: 0;
+  }
+  .card__link:hover .card__media::after,
+  .card__link:focus-visible .card__media::after {
+    opacity: 1;
+  }
+  .card__link:hover::before,
+  .card__link:hover::after,
+  .card__link:focus-visible::before,
+  .card__link:focus-visible::after {
+    transform: scaleY(0);
+  }
+}

@@ -13,6 +13,16 @@
   margin-top: 0;
 }
 
+/* desktop: the title sits on one line */
+@media (min-width: 701px) {
+  .amenities__title .lines__mask {
+    display: inline-block;
+  }
+  .amenities__title .lines__mask + .lines__mask {
+    margin-left: 0.25em;
+  }
+}
+
 /* one wide row per amenity: words on one side, a tall photo on the other,
    alternating left, right, left */
 .amenities__rows {

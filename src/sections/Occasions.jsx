@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
-import { ArrowUpRight } from '../components/Icons.jsx'
+import { Arrow, ArrowUpRight } from '../components/Icons.jsx'
 import { occasions } from '../data/site.js'
 import img from '../assets/images.js'
 import './Occasions.css'
@@ -75,6 +75,16 @@ const MARQUEE = [...RUN, ...RUN]
 const ORDER = [0, 1, 4, 3, 2]
 const CARDS = ORDER.map((i) => ({ ...occasions[i], text: STORY[i].text }))
 
+// phones: the cards are a slider, one card at a time, moved by the arrows
+const isPhone = () => window.matchMedia('(max-width: 700px)').matches
+
+// the row's offset that brings card i to the left edge, where the first card sits
+const slideTransform = (row, i) => {
+  const cards = row.children
+  if (!cards[i]) return ''
+  return `translate3d(${-(cards[i].offsetLeft - cards[0].offsetLeft)}px, 0, 0)`
+}
+
 export default function Occasions() {
   const marqRef = useRef(null)
   const trackRef = useRef(null)
@@ -109,6 +119,9 @@ export default function Occasions() {
 
   const bandRef = useRef(null)
   const rowRef = useRef(null)
+  const [slide, setSlide] = useState(0)
+  const slideRef = useRef(0)
+  slideRef.current = slide
 
   // the row follows the page scroll: scrolling down carries it right to left,
   // scrolling back up carries it left to right (transform only, so it stays smooth)
@@ -123,12 +136,22 @@ export default function Occasions() {
     // last card is in, the row rests for a while before the page moves on
     let hold = 0
     const measure = () => {
+      // phones: no pinned stage and no scroll-driven row; the arrows move it
+      if (isPhone()) {
+        shift = 0
+        band.style.height = ''
+        return
+      }
       shift = Math.max(0, row.scrollWidth - band.clientWidth)
       hold = Math.round(window.innerHeight * 0.6)
       band.style.height = `${window.innerHeight + shift + hold}px`
     }
     const render = () => {
       raf = 0
+      if (isPhone()) {
+        row.style.transform = slideTransform(row, slideRef.current)
+        return
+      }
       const r = band.getBoundingClientRect()
       const p = shift > 0 ? Math.min(1, Math.max(0, -r.top / shift)) : 0
       row.style.transform = `translate3d(${(-shift * p).toFixed(1)}px, 0, 0)`
@@ -154,6 +177,14 @@ export default function Occasions() {
     }
   }, [])
 
+  // phones: slide the row to the chosen card
+  useEffect(() => {
+    const row = rowRef.current
+    if (isPhone()) row.style.transform = slideTransform(row, slide)
+  }, [slide])
+
+  const last = CARDS.length - 1
+
   return (
     <section className="section occasions" id="occasions">
       {/* ───── The heading: one long line with photos, moved by the scroll ───── */}
@@ -175,6 +206,26 @@ export default function Occasions() {
         <div className="band__inner">
           <div className="container band__bar">
             <p className="band__label">All occasions</p>
+            <div className="sl-arrows band__arrows">
+              <button
+                type="button"
+                className="sl-arrow sl-arrow--prev"
+                aria-label="Previous occasion"
+                disabled={slide === 0}
+                onClick={() => setSlide((s) => Math.max(0, s - 1))}
+              >
+                <Arrow />
+              </button>
+              <button
+                type="button"
+                className="sl-arrow"
+                aria-label="Next occasion"
+                disabled={slide === last}
+                onClick={() => setSlide((s) => Math.min(last, s + 1))}
+              >
+                <Arrow />
+              </button>
+            </div>
           </div>
 
           <ul className="band__row" ref={rowRef}>
@@ -195,6 +246,18 @@ export default function Occasions() {
               </Reveal>
             ))}
           </ul>
+
+          <div className="sl-dots band__dots">
+            {CARDS.map((oc, i) => (
+              <button
+                type="button"
+                key={oc.title}
+                className={`sl-dot ${i === slide ? 'is-on' : ''}`}
+                aria-label={`Show ${oc.title}`}
+                onClick={() => setSlide(i)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

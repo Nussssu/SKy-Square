@@ -507,14 +507,14 @@
   position: relative;
   width: 46px;
   height: 46px;
-  background: var(--mint);
+  background: #ffffff;
   color: var(--green);
   box-shadow: inset 0 0 0 1.5px var(--green);
   transition: background-color 0.35s var(--ease);
 }
 
 .nav__toggle:hover {
-  background: #ffffff;
+  background: var(--mint);
 }
 
 .nav__toggle span {
@@ -703,7 +703,7 @@
     /* reads from bottom to top, flush against the screen's edge */
     writing-mode: vertical-rl;
     transform: translateY(-50%) rotate(180deg);
-    background: var(--mint);
+    background: #ffffff;
     color: var(--green);
     border: 1.5px solid var(--green);
     border-left: 0; /* after the turn, this is the side touching the screen's edge */
@@ -722,7 +722,7 @@
 
   .side-cta:hover,
   .side-cta:active {
-    background: #ffffff;
+    background: var(--mint);
   }
 }
 

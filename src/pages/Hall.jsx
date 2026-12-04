@@ -51,6 +51,7 @@ export default function Hall({ id }) {
         <div className="container">
           <Head title={['Everything else,', <><em>already</em> handled.</>]} />
           <Cards
+            slider
             items={[
               { title: 'In-house catering', text: 'Wedding, holud and corporate menus.', image: hallPages.premium.photos[2], href: '/catering' },
               { title: 'Photo gallery', text: 'Moments from our halls.', image: hallPages.platinum.photos[1], href: '/photo-gallery' },

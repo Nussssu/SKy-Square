@@ -130,7 +130,7 @@ export const principles = [
 ]
 
 export const amenities = [
-  { title: 'In-house catering', text: 'Wedding, holud and corporate menus with a focus on taste and hygiene.', image: img.catering, href: '/catering' },
+  { title: 'In-house catering', text: 'Wedding, holud and corporate menus with a focus on taste and hygiene.', image: img.cateringFull, href: '/catering' },
   { title: 'Sky Square Restaurant', text: 'Fine dining for family, friends and business guests.', image: img.restaurant, href: '/restaurant' },
   { title: '100+ parking spaces', text: 'Dedicated parking so your guests arrive without the hassle.', image: img.parking, href: '/venues' },
 ]

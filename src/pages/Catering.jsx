@@ -16,10 +16,11 @@ export default function Catering() {
         alt="A buffet set for a wedding evening"
       />
 
-      <section className="section ab-soft">
+      <section className="section ab-soft cr-menus">
         <div className="container">
           <Head title={['Menus for', <><em>every</em> occasion.</>]} />
           <Cards
+            slider
             items={[
               { title: 'Wedding menu', text: 'For weddings and receptions, large or small.', image: photos.banquetLights, href: '/event-inquiries' },
               { title: 'Holud menu', text: 'Made for the colour and music of a holud night.', image: photos.holud, href: '/event-inquiries' },

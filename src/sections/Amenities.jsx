@@ -1,6 +1,7 @@
 import Reveal, { Lines } from '../components/Reveal.jsx'
 import { ArrowUpRight } from '../components/Icons.jsx'
 import { amenities } from '../data/site.js'
+import OffCanvas from '../components/OffCanvas.jsx'
 import './Amenities.css'
 
 /*
@@ -24,7 +25,8 @@ export default function Amenities() {
           <Lines className="title amenities__title" lines={['Everything else,', <><em>already</em> handled.</>]} />
         </header>
 
-        <div className="amenities__rows">
+        <OffCanvas count={amenities.length} label="amenity">
+        <div className="amenities__rows ocs-track">
           {amenities.map((a, i) => {
             const row = ROWS[i] || { heading: [a.title, ''], link: 'Discover more' }
             return (
@@ -39,13 +41,14 @@ export default function Amenities() {
                     {row.link} <ArrowUpRight width={16} height={16} />
                   </a>
                 </Reveal>
-                <Reveal as="a" href={a.href} className="amenity__img" delay={120} aria-label={a.title}>
+                <Reveal className="amenity__img" delay={120}>
                   <img src={a.image} alt="" loading="lazy" />
                 </Reveal>
               </article>
             )
           })}
         </div>
+        </OffCanvas>
       </div>
     </section>
   )

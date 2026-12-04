@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import Reveal, { Lines } from '../components/Reveal.jsx'
+import OffCanvas from '../components/OffCanvas.jsx'
 import { Arrow, ArrowUpRight, Mail, Phone, Pin } from '../components/Icons.jsx'
 import { useSmoothScroll } from '../hooks/useSmoothScroll.js'
 import { contact } from '../data/site.js'
@@ -130,9 +131,9 @@ export function Band({ image, title, text, cta }) {
 }
 
 /** Sharp photo cards; a small corner arrow shows the ones that open a page. */
-export function Cards({ items, cols = 3 }) {
-  return (
-    <div className={`pg-cards pg-cards--${cols}`}>
+export function Cards({ items, cols = 3, slider = false }) {
+  const grid = (
+    <div className={`pg-cards pg-cards--${cols} ${slider ? 'ocs-track' : ''}`}>
       {items.map((c, i) => {
         const Tag = c.href ? 'a' : 'div'
         return (
@@ -153,6 +154,14 @@ export function Cards({ items, cols = 3 }) {
         )
       })}
     </div>
+  )
+  // phones: an off-canvas slider with arrows and dots, when asked for
+  return slider ? (
+    <OffCanvas count={items.length} label="card">
+      {grid}
+    </OffCanvas>
+  ) : (
+    grid
   )
 }
 

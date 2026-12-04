@@ -281,16 +281,33 @@
   transition: transform 1.2s var(--ease);
 }
 
-/* phones: one even gap between every hall and every card on the venues page,
-   and the catering photo trimmed of the plain white strip along its top */
+/* phones: one even gap between every hall and every card on the venues page
+   (the catering photo is now trimmed in the file itself) */
 @media (max-width: 700px) {
   .vn-compare,
   .vn-amenities .pg-cards {
     gap: 40px;
   }
-  .vn-amenities .pg-card__img img[src*='catering'] {
-    scale: 1.16;
-    transform-origin: 50% 100%;
+
+  /* "Comes with every hall": an off-canvas slider — the cards sit in one row
+     that runs off the right edge of the screen and is swiped sideways */
+  .vn-amenities .pg-cards {
+    display: flex;
+    gap: 16px;
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .vn-amenities .pg-cards::-webkit-scrollbar {
+    display: none;
+  }
+  .vn-amenities .pg-card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
   }
 }
 
@@ -442,6 +459,36 @@
 .gl-box__nav:hover {
   background: var(--green);
   border-color: var(--green);
+}
+
+/* ───────── Gallery, phones: two photos side by side; an opened photo fills
+   the whole screen, with only the close button over it ───────── */
+@media (max-width: 700px) {
+  .gl-grid {
+    columns: 2;
+    column-gap: 10px;
+  }
+  .gl-item {
+    margin-bottom: 10px;
+  }
+  .gl-box {
+    padding: 0;
+    background: #000000;
+  }
+  .gl-box img {
+    width: 100%;
+    max-height: 100%;
+  }
+  .gl-box__nav {
+    display: none;
+  }
+  .gl-box__close {
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    background: rgba(0, 0, 0, 0.45);
+  }
 }
 
 /* ───────── Contact & inquiries ───────── */
@@ -927,4 +974,64 @@
    "The details" doesn't add a second one on top */
 .pg .section.hl-details {
   padding-top: clamp(32px, 4vw, 58px);
+}
+
+/* phones: the map moves under the form (the details, then the form, then the map) */
+@media (max-width: 700px) {
+  .ct-grid {
+    row-gap: 0;
+  }
+  .ct-info {
+    display: contents;
+  }
+  .ct-form {
+    order: 1;
+    margin-top: 40px;
+  }
+  .ct-map {
+    order: 2;
+    height: 300px;
+    min-height: 0;
+  }
+}
+
+/* desktop: "Menus for every occasion." (catering) and "A table for you."
+   (restaurant) each sit on one line */
+@media (min-width: 701px) {
+  .cr-menus .pg-head__title .lines__mask,
+  .rs-table .pg-head__title .lines__mask {
+    display: inline-block;
+  }
+  .cr-menus .pg-head__title .lines__mask + .lines__mask,
+  .rs-table .pg-head__title .lines__mask + .lines__mask {
+    margin-left: 0.25em;
+  }
+}
+
+/* phones too: "A table for you." on one line */
+@media (max-width: 700px) {
+  .rs-table .pg-head__title .lines__mask {
+    display: inline-block;
+  }
+  .rs-table .pg-head__title .lines__mask + .lines__mask {
+    margin-left: 0.25em;
+  }
+}
+
+/* phones: the restaurant photos two side by side (the large one across the top,
+   the other two next to each other beneath it) */
+@media (max-width: 700px) {
+  .rs-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .rs-photo--0 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .rs-photo--1,
+  .rs-photo--2 {
+    aspect-ratio: 1;
+  }
 }

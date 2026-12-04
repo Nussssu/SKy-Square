@@ -18,7 +18,7 @@ export default function EventPage({ id }) {
       <section className="section ev-made">
         <div className="container">
           <Head title={['Made for', <em key="d">your day.</em>]} />
-          <Cards items={ev.features} />
+          <Cards items={ev.features} slider />
         </div>
       </section>
 

@@ -43,6 +43,7 @@ export default function Venues() {
           <Head title={[<>Comes with <em>every</em> hall.</>]} />
           <Cards
             cols={4}
+            slider
             items={[
               { title: '100+ parking spaces', text: 'Dedicated parking, so your guests arrive without the hassle.', image: photos.parking },
               { title: '24/7 CCTV', text: 'Advanced CCTV surveillance around the clock.', image: photos.cctv },

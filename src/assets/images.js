@@ -18,7 +18,10 @@ import expo from './img/expo.webp'
 import entrance from './img/entrance.webp'
 import restaurant from './img/restaurant.webp'
 import restaurant2 from './img/restaurant-2.webp'
-import catering from './img/catering.webp'
+// the catering photo, trimmed of the plain white strip along its top (the
+// full photo is kept for the home page's amenities, which crops it itself)
+import catering from './img/catering-crop.webp'
+import cateringFull from './img/catering.webp'
 import parking from './img/parking.webp'
 import cctv from './img/cctv.webp'
 import opening from './img/opening.webp'
@@ -30,5 +33,5 @@ export default {
   heroPlatinum, heroSkyline, heroCeiling, hallPremium, hallPlatinum, hallPlatinum2,
   interiorTables, aerial, exteriorNight, weddingCouple, weddingDecor, weddingCandle,
   holud, banquetLights, corporate, birthday, expo, entrance, restaurant, restaurant2,
-  catering, parking, cctv, opening, logo, logoMark, logoWord,
+  catering, cateringFull, parking, cctv, opening, logo, logoMark, logoWord,
 }

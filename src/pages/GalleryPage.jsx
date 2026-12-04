@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { galleryGroups, photos } from '../data/pages.js'
 import { Page, PageHero, Head, PlanBand } from './kit.jsx'
 import './pages.css'
@@ -62,7 +63,8 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {open !== null && (
+      {/* the opened photo sits on top of everything, the header and menu included */}
+      {open !== null && createPortal(
         <div className="gl-box" role="dialog" aria-modal="true" aria-label="Photo" onClick={() => setOpen(null)}>
           <img src={list[open]} alt="" onClick={(e) => e.stopPropagation()} />
           <button className="gl-box__close" onClick={() => setOpen(null)} aria-label="Close">
@@ -92,7 +94,8 @@ export default function GalleryPage() {
               </button>
             </>
           )}
-        </div>
+        </div>,
+        document.body,
       )}
 
       <PlanBand />

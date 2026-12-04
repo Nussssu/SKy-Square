@@ -259,6 +259,46 @@
   }
 }
 
+/* the slider's arrows and dots are for phones only */
+.values__arrows,
+.values__dots {
+  display: none;
+}
+
+/* phones: no scroll-driven scene; the section sits in the page at its own
+   height, arrows above step through the values, dots centred below */
+@media (max-width: 700px) {
+  .values {
+    height: auto;
+  }
+  .values__stage {
+    position: relative;
+    height: auto;
+  }
+  .values__inner {
+    height: auto;
+    padding: 56px 7vw 48px;
+  }
+  /* the arrows sit just above the photo, at its right corner (not above the heading) */
+  .values__arrows {
+    display: flex;
+    justify-content: flex-end;
+    order: 1;
+  }
+  .values__dots {
+    display: flex;
+    order: 3;
+    margin-top: 6px;
+  }
+  .values__tabs {
+    display: none;
+  }
+  /* room for the longest value's words, so the photo doesn't jump between slides */
+  .values__copy .values__text {
+    min-height: 6.6em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .values {
     height: auto;

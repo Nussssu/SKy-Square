@@ -273,3 +273,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* phones: the map moves under the form (the words, then the form, then the map) */
+@media (max-width: 700px) {
+  .visit__grid {
+    row-gap: 0;
+  }
+  .visit__info {
+    display: contents;
+  }
+  .visit__form {
+    order: 1;
+    margin-top: 8px;
+  }
+  /* "Get directions" goes down with the map, just above it, as before */
+  .visit__directions {
+    order: 2;
+    margin-top: 40px;
+  }
+  .visit__directions .link::after {
+    display: none; /* no line under "Get directions" */
+  }
+  .visit__map {
+    order: 2;
+    margin-top: 0; /* sits right under "Get directions", no space between */
+  }
+}

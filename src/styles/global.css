@@ -157,10 +157,10 @@ p {
 }
 
 /* ───────── Buttons & links ─────────
-   every button on the site: light mint inside a logo-green border, with
-   logo-green text; on hover the mint inside turns white */
+   every button on the site: white inside a logo-green border, with
+   logo-green text; on hover the white inside turns mint */
 .btn {
-  --bg: var(--mint);
+  --bg: #ffffff;
   --fg: var(--green);
   position: relative;
   display: inline-flex;
@@ -184,7 +184,7 @@ p {
 }
 
 .btn:hover {
-  --bg: #ffffff;
+  --bg: var(--mint);
 }
 
 .btn::before {
@@ -211,10 +211,10 @@ p {
   transform: translateX(4px);
 }
 
-/* every button uses the same mint */
+/* every button uses the same white */
 .btn--brass,
 .btn--ghost {
-  --bg: var(--mint);
+  --bg: #ffffff;
   --fg: var(--green);
 }
 
@@ -339,5 +339,96 @@ p {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+}
+
+/* ───────── Slider controls (phones): arrows above, dots below ───────── */
+.sl-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.sl-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  color: var(--green);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+  transition:
+    background-color 0.35s var(--ease),
+    opacity 0.35s var(--ease);
+}
+
+.sl-arrow:hover {
+  background: var(--mint);
+}
+
+.sl-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sl-arrow--prev svg {
+  transform: rotate(180deg);
+}
+
+.sl-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sl-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.25;
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.sl-dot.is-on {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* ───────── Off-canvas slider (phones): the row runs off the right edge,
+   swiped or moved by the arrows above; dots centred below ───────── */
+.ocs__arrows,
+.ocs__dots {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .ocs__arrows {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+  .ocs__dots {
+    display: flex;
+    margin-top: 20px;
+  }
+  .ocs .ocs-track {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .ocs .ocs-track::-webkit-scrollbar {
+    display: none;
+  }
+  .ocs .ocs-track > * {
+    flex: 0 0 80%;
+    min-width: 0;
+    scroll-snap-align: start;
   }
 }

@@ -17,7 +17,7 @@ export default function Restaurant() {
         alt="The restaurant's dining room"
       />
 
-      <section className="section ab-soft">
+      <section className="section ab-soft rs-table">
         <div className="container">
           <Head title={['A table', <><em>for you.</em></>]} />
           <div className="rs-photos">

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import img from '../assets/images.js'
+import { Arrow } from '../components/Icons.jsx'
 import './Mandate.css'
 
 /*
@@ -38,6 +39,9 @@ const VALUES = [
 
 const clamp = (x) => Math.min(1, Math.max(0, x))
 
+// phones: no pinned scroll scene; arrows above and dots below step through the values
+const isPhone = () => window.matchMedia('(max-width: 700px)').matches
+
 export function Values() {
   const ref = useRef(null)
 
@@ -50,6 +54,9 @@ export function Values() {
     const photos = [...j.querySelectorAll('.values__photo')]
     const tabs = [...j.querySelectorAll('.values__tab')]
     const bar = j.querySelector('.values__bar')
+    const prev = j.querySelector('.values__arrows .sl-arrow--prev')
+    const next = j.querySelector('.values__arrows .sl-arrow:not(.sl-arrow--prev)')
+    const dots = [...j.querySelectorAll('.values__dots .sl-dot')]
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let active = -1
     let pending = false
@@ -58,9 +65,17 @@ export function Values() {
 
     function render() {
       pending = false
+      if (isPhone()) {
+        show(active === -1 ? 0 : active)
+        return
+      }
       const pr = progress()
       const step = Math.min(VALUES.length - 1, Math.floor(pr * VALUES.length))
       bar.style.transform = `scaleX(${pr.toFixed(4)})`
+      show(step)
+    }
+
+    function show(step) {
       if (step === active) return
       const first = active === -1
       active = step
@@ -71,6 +86,9 @@ export function Values() {
         t.classList.toggle('is-on', i === step)
         t.setAttribute('aria-current', i === step ? 'step' : 'false')
       })
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === step))
+      prev.disabled = step === 0
+      next.disabled = step === VALUES.length - 1
       // the words rise in each time the value changes
       if (!first && !reduce && copy.animate) {
         copy.animate(
@@ -97,11 +115,20 @@ export function Values() {
         requestAnimationFrame(render)
       }
     }
+    const onPrev = () => show(Math.max(0, active - 1))
+    const onNext = () => show(Math.min(VALUES.length - 1, active + 1))
+    const onDot = (e) => show(dots.indexOf(e.currentTarget))
+    prev.addEventListener('click', onPrev)
+    next.addEventListener('click', onNext)
+    dots.forEach((d) => d.addEventListener('click', onDot))
     tabs.forEach((t) => t.addEventListener('click', onTab))
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
     render()
     return () => {
+      prev.removeEventListener('click', onPrev)
+      next.removeEventListener('click', onNext)
+      dots.forEach((d) => d.removeEventListener('click', onDot))
       tabs.forEach((t) => t.removeEventListener('click', onTab))
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
@@ -118,12 +145,26 @@ export function Values() {
             ))}
           </div>
 
+          <div className="sl-arrows values__arrows">
+            <button type="button" className="sl-arrow sl-arrow--prev" aria-label="Previous value" disabled>
+              <Arrow />
+            </button>
+            <button type="button" className="sl-arrow" aria-label="Next value">
+              <Arrow />
+            </button>
+          </div>
+
           <div className="values__copy" aria-live="polite">
             <p className="values__title">
               The promise behind <em>every celebration.</em>
             </p>
             <h2>{VALUES[0].title}</h2>
             <p className="values__text">{VALUES[0].text}</p>
+          </div>
+          <div className="sl-dots values__dots">
+            {VALUES.map((v, i) => (
+              <button type="button" key={v.tab} className={`sl-dot ${i === 0 ? 'is-on' : ''}`} aria-label={`Show ${v.tab}`} />
+            ))}
           </div>
         </div>
 

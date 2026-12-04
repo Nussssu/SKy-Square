@@ -138,7 +138,7 @@ export default function Visit() {
               </Reveal>
             </ul>
 
-            <Reveal delay={340}>
+            <Reveal delay={340} className="visit__directions">
               <a className="link" href={contact.directions} target="_blank" rel="noopener noreferrer">
                 Get directions <ArrowUpRight width={16} height={16} />
               </a>
