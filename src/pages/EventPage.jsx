@@ -15,7 +15,7 @@ export default function EventPage({ id }) {
 
       <Band image={ev.bandImage} title={ev.bandTitle} text={ev.bandText} />
 
-      <section className="section">
+      <section className="section ev-made">
         <div className="container">
           <Head title={['Made for', <em key="d">your day.</em>]} />
           <Cards items={ev.features} />

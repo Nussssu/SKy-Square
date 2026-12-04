@@ -105,8 +105,9 @@
   font-style: normal;
 }
 
+/* same colour as the other footer links, and only as wide as their text */
 .footer__reach a {
-  color: var(--ivory);
+  align-self: flex-start;
 }
 
 .footer__bottom {
@@ -142,6 +143,10 @@
   }
   /* no "Back to top" on phones; the copyright line sits centred */
   .footer__top-link {
+    display: none;
+  }
+  /* no tagline under the logo on phones */
+  .footer__tagline {
     display: none;
   }
   .footer__bottom {

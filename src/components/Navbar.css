@@ -717,7 +717,7 @@
   }
 
   .side-cta svg {
-    transform: rotate(90deg); /* the arrow points up, along the tab */
+    display: none; /* no arrow on the tab, just the words */
   }
 
   .side-cta:hover,

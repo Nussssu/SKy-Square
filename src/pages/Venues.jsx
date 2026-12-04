@@ -38,7 +38,7 @@ export default function Venues() {
         </div>
       </section>
 
-      <section className="section ab-soft">
+      <section className="section ab-soft vn-amenities">
         <div className="container">
           <Head title={[<>Comes with <em>every</em> hall.</>]} />
           <Cards

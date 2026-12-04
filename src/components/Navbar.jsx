@@ -9,8 +9,8 @@ import './Navbar.css'
  */
 
 const LINKS = [
-  { label: 'Our Halls', href: '/venues' },
   { label: 'About Us', href: '/overview' },
+  { label: 'Our Halls', href: '/venues' },
   { label: 'Gallery', href: '/photo-gallery' },
   { label: 'Contact', href: '/get-in-touch' },
 ]

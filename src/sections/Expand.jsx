@@ -28,7 +28,7 @@ export default function Expand() {
             Where every wedding, reception and holud night becomes memorable.
           </Reveal>
           <Reveal delay={240}>
-            <a href="#halls" className="expand__btn">
+            <a href="/venues" className="expand__btn">
               Discover <Arrow width={16} height={16} />
             </a>
           </Reveal>

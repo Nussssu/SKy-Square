@@ -315,4 +315,14 @@
   .hall-scene__cap {
     font-size: 15px;
   }
+  /* cover the hairline seams that phones draw above (the hero's dark stage)
+     and below (the hall photo under its white mask) the heading */
+  .halls__head {
+    position: relative;
+    z-index: 4;
+    background: var(--paper);
+    box-shadow:
+      0 -2px 0 var(--paper),
+      0 2px 0 var(--paper);
+  }
 }

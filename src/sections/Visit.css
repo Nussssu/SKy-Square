@@ -148,6 +148,11 @@
   border-bottom-color: var(--green);
 }
 
+/* the event date's calendar: logo green instead of the browser's blue */
+.enquiry__field input[type='date'] {
+  accent-color: var(--green);
+}
+
 /* the dropdown's options: dark green instead of the browser's blue, where the
    browser lets a site style its dropdowns (Chrome / Edge 135+); elsewhere the
    browser's own dropdown is kept */
@@ -189,8 +194,8 @@
   .enquiry__field option:hover,
   .enquiry__field option:focus-visible,
   .enquiry__field option:checked {
-    background: var(--green-900);
-    color: #ffffff;
+    background: var(--mint);
+    color: var(--green);
     outline: none;
   }
 }

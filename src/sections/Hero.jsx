@@ -121,7 +121,9 @@ export default function Hero() {
         const left = mobile ? 6 : 52
         const right = 6
         const bt = mobile ? 9 : 13
-        paper.style.opacity = e
+        // desktop: no fade; the paper is solid from the first moment and the
+        // photo's closing edges work as a mask that uncovers it (phones keep the fade)
+        paper.style.opacity = mobile ? e : e > 0 ? 1 : 0
         endPhoto.style.clipPath = `inset(${top * e}% ${right * e}% ${bt * e}% ${left * e}% round ${e * 2}px)`
         endPhoto.style.opacity = e > 0 ? 1 : 0
         endCopy.style.opacity = ease((e - 0.55) / 0.45)

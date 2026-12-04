@@ -251,6 +251,15 @@
   object-fit: cover;
 }
 
+/* event pages: "Made for your day." on one line, on every screen size */
+.ev-made .pg-head__title .lines__mask {
+  display: inline-block;
+}
+
+.ev-made .pg-head__title .lines__mask + .lines__mask {
+  margin-left: 0.25em;
+}
+
 /* ───────── Venues: halls side by side ───────── */
 .vn-compare {
   display: grid;
@@ -270,6 +279,19 @@
   height: 100%;
   object-fit: cover;
   transition: transform 1.2s var(--ease);
+}
+
+/* phones: one even gap between every hall and every card on the venues page,
+   and the catering photo trimmed of the plain white strip along its top */
+@media (max-width: 700px) {
+  .vn-compare,
+  .vn-amenities .pg-cards {
+    gap: 40px;
+  }
+  .vn-amenities .pg-card__img img[src*='catering'] {
+    scale: 1.16;
+    transform-origin: 50% 100%;
+  }
 }
 
 .vn-hall__img:hover img {
@@ -790,6 +812,35 @@
   }
 }
 
+/* phones: the four numbers in four boxes, two by two, with a line between them */
+@media (max-width: 560px) {
+  .ab-facts__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ab-fact {
+    padding: 28px 0 26px 18px;
+  }
+  .ab-fact:nth-child(odd) {
+    padding-left: 0;
+    padding-right: 18px;
+  }
+  .ab-fact:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+  .ab-fact:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .ab-fact strong {
+    font-size: 32px;
+  }
+  .ab-fact small {
+    font-size: 11px;
+  }
+  .ab-fact > span {
+    font-size: 13px;
+  }
+}
+
 /* ───────── Contact: the FAQ, title on the left, questions on the right ───────── */
 .ct-faq {
   background: var(--mint); /* the light glass green of the navbar */
@@ -852,6 +903,23 @@
     aspect-ratio: 16 / 10;
     max-height: none;
     margin-bottom: 24px;
+  }
+}
+
+/* phones: no line under the title, and the title, photo and questions all
+   share the same left and right edges, inside the screen */
+@media (max-width: 700px) {
+  .ct-faq__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-faq__head .pg-head__text {
+    display: none;
+  }
+  .ct-faq__head .pg-head__title {
+    white-space: normal;
+  }
+  .ct-faq__photo {
+    width: 100%;
   }
 }
 

@@ -1,6 +1,7 @@
 import img from '../assets/images.js'
 import heroBanquet from '../assets/img/hero-banquet.webp'
 import heroGallery from '../assets/img/hero-gallery.webp'
+import birthdayRooftop from '../assets/img/birthday-rooftop.webp'
 
 /*
  * Content for the inner pages. Every fact here comes from the current site
@@ -90,6 +91,57 @@ export const eventPages = {
       { title: 'Fairs & expos', text: 'Open floors that take stalls, stages and footfall with ease.', image: img.expo },
       { title: 'Corporate events', text: 'Conferences, AGMs, seminars and product launches.', image: img.corporate },
       { title: 'Easy arrival', text: '100+ dedicated parking spaces and 24/7 CCTV security.', image: img.parking },
+    ],
+  },
+  holud: {
+    slug: '/events/holud-night',
+    title: 'Holud Nights',
+    hero: img.weddingCandle,
+    lead: 'Colour, music and marigolds',
+    story:
+      'Sky Square Convention Hall is a graceful place for holud nights as well as weddings and receptions. Bring the colour, the music and the marigolds; the hall is yours to dress, and our in-house team takes care of the food.',
+    bandTitle: 'A night in colour',
+    bandText:
+      'The venue is fully customisable and equipped with modern amenities, so your holud feels every bit as joyful as you imagined.',
+    bandImage: img.weddingDecor,
+    features: [
+      { title: 'Holud night', text: 'Colour, music and marigolds, with a stage and seating set the way you want.', image: img.holud },
+      { title: 'Lights and decor', text: 'A hall dressed in your colours, from the stage to the last table.', image: img.banquetLights },
+      { title: 'Holud menus', text: 'Menus made for the night, with a focus on taste and hygiene.', image: img.catering, href: '/catering' },
+    ],
+  },
+  corporate: {
+    slug: '/events/corporate-agm',
+    title: 'Corporate & AGM',
+    hero: img.hallPremium,
+    lead: 'Built for business',
+    story:
+      'Combining contemporary design, spacious arrangements and premium hospitality, Sky Square provides the right setting for corporate events: conferences, AGMs, seminars and product launches.',
+    bandTitle: 'Room for everyone',
+    bandText:
+      'Premium Hall seats 700+ guests across 10,000 sq ft; Platinum Hall welcomes 1,000+ on 16,000 sq ft. Both are fully air-conditioned.',
+    bandImage: img.hallPlatinum2,
+    features: [
+      { title: 'Conferences & AGMs', text: 'Theatre or banquet seating for shareholders, members and teams.', image: img.corporate },
+      { title: 'Seminars & launches', text: 'A polished room for talks, trainings and product launches.', image: img.interiorTables },
+      { title: 'Catering for the day', text: 'Corporate menus from our in-house team, served on time.', image: img.catering, href: '/catering' },
+    ],
+  },
+  birthday: {
+    slug: '/events/birthday',
+    title: 'Birthday Celebrations',
+    hero: birthdayRooftop,
+    lead: 'Intimate or grand',
+    story:
+      'From an intimate dinner to a grand party, Sky Square has a room for every birthday. Our catering team serves food and beverages for all kinds of functions, birthdays included, and the restaurant is ready for smaller gatherings.',
+    bandTitle: 'Make a wish',
+    bandText:
+      'Two fully air-conditioned halls, an in-house catering team and a restaurant, all under one roof at Uttara Square Shopping Mall.',
+    bandImage: img.banquetLights,
+    features: [
+      { title: 'Birthday parties', text: 'Cake, music and everyone you love, in a hall set for the occasion.', image: img.birthday },
+      { title: 'Sky Square Restaurant', text: 'Fine dining for a smaller birthday with family and friends.', image: img.restaurant, href: '/restaurant' },
+      { title: 'In-house catering', text: 'Party menus from our catering team, with a focus on taste and hygiene.', image: img.catering, href: '/catering' },
     ],
   },
 }

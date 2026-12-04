@@ -116,10 +116,10 @@ export const halls = [
 
 export const occasions = [
   { title: 'Weddings & Receptions', note: 'Fully customisable, start to finish', image: img.weddingCouple, href: '/events/wedding' },
-  { title: 'Holud Nights', note: 'Colour, music and marigolds', image: img.holud, href: '/events/wedding' },
-  { title: 'Corporate & AGM', note: 'Conferences, seminars, launches', image: img.corporate, href: '/venues' },
+  { title: 'Holud Nights', note: 'Colour, music and marigolds', image: img.holud, href: '/events/holud-night' },
+  { title: 'Corporate & AGM', note: 'Conferences, seminars, launches', image: img.corporate, href: '/events/corporate-agm' },
   { title: 'Fairs & Exhibitions', note: 'Layout, stalls and logistics', image: img.expo, href: '/events/fair-exhibitions' },
-  { title: 'Birthday Celebrations', note: 'Intimate or grand', image: birthdayRooftop, href: '/venues' },
+  { title: 'Birthday Celebrations', note: 'Intimate or grand', image: birthdayRooftop, href: '/events/birthday' },
 ]
 
 export const principles = [

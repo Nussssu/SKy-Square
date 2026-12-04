@@ -19,10 +19,33 @@ const ENTER_MS = 1000 // the other pages' rise-in, as in Preloader.css
 const onHome = () =>
   typeof window === 'undefined' || (window.location.pathname.replace(/\/+$/, '') || '/') === '/'
 
+// …and on the home page only the first time in a visit, or when the page is
+// reloaded; coming back to the home page from another page just rises in, like
+// the rest (so phones, which often reload a page they return to, behave the
+// same as desktop)
+const INTRO_KEY = 'ss-intro-played'
+const introDue = (() => {
+  if (typeof window === 'undefined' || !onHome()) return false
+  try {
+    const nav = performance.getEntriesByType('navigation')[0]
+    if (nav && nav.type === 'reload') return true
+    return !sessionStorage.getItem(INTRO_KEY)
+  } catch {
+    return true
+  }
+})()
+if (introDue) {
+  try {
+    sessionStorage.setItem(INTRO_KEY, '1')
+  } catch {
+    /* storage blocked: the intro simply plays */
+  }
+}
+
 export default function Preloader() {
   const reduced =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const home = onHome()
+  const home = introDue
   const [phase, setPhase] = useState(reduced || !home ? 'done' : 'in') // in → out → done
 
   // other pages: the content comes up a little as it fades in

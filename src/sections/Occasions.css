@@ -238,3 +238,62 @@
     flex-basis: 72vw;
   }
 }
+
+/* phones: a slightly smaller title, so even the longest stays on one line and,
+   when the card is pointed at, sits clear above the photo as on desktop */
+@media (max-width: 700px) {
+  .card__title {
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .card__head {
+    padding-top: 26px;
+  }
+}
+
+/* every screen size — pointed at: instead of cutting the photo (Safari leaves a
+   hairline of the cut-away photo along the card's top and side), two white
+   panels slide in over its top and bottom; they reach a little past the card's
+   edges so no photo pixel can peek out there */
+.card__link:hover .card__media,
+.card__link:focus-visible .card__media {
+  clip-path: none;
+}
+
+/* the card itself doesn't clip (the photo is already clipped by its own frame),
+   so the panels' 2px overhang fully covers the card's edge pixel */
+.card__link {
+  overflow: visible;
+}
+
+.card__link::before,
+.card__link::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  z-index: 1;
+  background: #ffffff;
+  pointer-events: none;
+  transform: scaleY(0);
+  transition: transform 0.7s var(--ease);
+}
+
+.card__link::before {
+  top: -2px;
+  height: 82px;
+  transform-origin: 50% 0;
+}
+
+.card__link::after {
+  bottom: -2px;
+  height: 118px;
+  transform-origin: 50% 100%;
+}
+
+.card__link:hover::before,
+.card__link:hover::after,
+.card__link:focus-visible::before,
+.card__link:focus-visible::after {
+  transform: scaleY(1);
+}

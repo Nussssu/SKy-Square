@@ -44,6 +44,33 @@
   object-fit: cover;
 }
 
+/* wedding page: the couple sit right of centre in this photo, so the crop
+   moves over to frame both of them (and keeps their faces near the top) */
+.pg-hero__media img[src*='wedding-couple'] {
+  object-position: 64% 25%;
+}
+
+/* phones: the photo just sits there at its size, no zoom in or out — the
+   hero's height follows the screen's width (which never changes while
+   scrolling), not its height (which does, as the browser bars show and hide) */
+@media (max-width: 700px) {
+  .pg-hero {
+    height: auto;
+    aspect-ratio: 9 / 16;
+  }
+  .pg-hero--small {
+    aspect-ratio: 4 / 5;
+  }
+  .pg-hero__content {
+    bottom: 56px;
+  }
+  .pg-hero__media,
+  .pg-hero.is-ready .pg-hero__media {
+    transform: none;
+    transition: none;
+  }
+}
+
 .pg-hero__veil {
   position: absolute;
   inset: 0;
